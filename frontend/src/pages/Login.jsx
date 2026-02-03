@@ -41,7 +41,6 @@ export default function Login() {
       <div className="w-full max-w-md">
         <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-lg">
           <div className="text-center mb-8">
-            <div className="text-4xl mb-2">📡</div>
             <h1 className="text-3xl font-bold text-slate-900">Sign In</h1>
             <p className="mt-2 text-slate-600">Welcome back to Desnethub</p>
           </div>
