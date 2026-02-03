@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Copy, TrendingUp, Clock, Zap } from 'lucide-react';
+import { Copy, TrendingUp, Clock, Zap, Check } from 'lucide-react';
 import { CreditCardIcon, ChartBarIcon, UserGroupIcon } from '@heroicons/react/24/outline';
 import { dataplans, wallet, purchases, publicAPI } from '../services/api';
 import UserLayout from '../components/UserLayout';
@@ -152,243 +152,300 @@ export default function Dashboard() {
 
   return (
     <UserLayout>
-      <div className="min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50">
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-4 sm:py-6 lg:py-8">
+      <div className="min-h-screen bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           {/* Header */}
-          <div className="mb-4 sm:mb-6">
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mb-1">Dashboard</h1>
-            <p className="text-sm sm:text-base truncate" style={{color: 'var(--text-secondary)'}}>Welcome back, {user?.name}!</p>
+          <div className="mb-6">
+            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">Dashboard</h1>
+            <p className="text-sm text-slate-600 mt-1">Welcome back, {user?.name}</p>
           </div>
 
-          {/* Account Info Cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 lg:gap-4 mb-4 sm:mb-6">
-            <div className="bg-white rounded-2xl p-3 sm:p-4 lg:p-5 border-2 border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300">
-              <p className="text-xs sm:text-sm truncate text-slate-600">Balance</p>
-              <p className="text-lg sm:text-xl lg:text-2xl font-bold mt-1 sm:mt-2 truncate bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                GHS {user?.balance?.toFixed(2) || '0.00'}
-              </p>
+          {/* Account Overview Cards */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            {/* Balance Card */}
+            <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-slate-50 rounded-lg">
+                  <svg className="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <p className="text-xs font-medium text-slate-600 mb-0">Wallet Balance</p>
+              </div>
+              <p className="text-2xl font-bold text-slate-900">GHS {user?.balance?.toFixed(2) || '0.00'}</p>
             </div>
 
-            <div className="bg-white rounded-2xl p-3 sm:p-4 lg:p-5 border-2 border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300">
-              <p className="text-xs sm:text-sm truncate text-slate-600">Email</p>
-              <p className="text-xs sm:text-sm font-medium mt-1 sm:mt-2 truncate text-slate-900" title={user?.email}>
-                {user?.email}
-              </p>
+            {/* Email Card */}
+            <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-slate-50 rounded-lg">
+                  <svg className="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <p className="text-xs font-medium text-slate-600 mb-0">Email</p>
+              </div>
+              <p className="text-sm font-semibold text-slate-900 truncate" title={user?.email}>{user?.email}</p>
             </div>
 
-            <div className="bg-white rounded-2xl p-3 sm:p-4 lg:p-5 border-2 border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300">
-              <p className="text-xs sm:text-sm truncate text-slate-600">Phone</p>
-              <p className="text-xs sm:text-sm font-medium mt-1 sm:mt-2 truncate text-slate-900">
-                {user?.phone || 'Not set'}
-              </p>
+            {/* Phone Card */}
+            <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-slate-50 rounded-lg">
+                  <svg className="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </div>
+                <p className="text-xs font-medium text-slate-600 mb-0">Phone Number</p>
+              </div>
+              <p className="text-sm font-semibold text-slate-900">{user?.phone || 'Not set'}</p>
             </div>
 
-            <div className="bg-white rounded-2xl p-3 sm:p-4 lg:p-5 border-2 border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300">
-              <p className="text-xs sm:text-sm truncate text-slate-600">Referral</p>
+            {/* Referral Card */}
+            <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2 bg-slate-50 rounded-lg">
+                  <svg className="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                  </svg>
+                </div>
+                <p className="text-xs font-medium text-slate-600 mb-0">Referral Code</p>
+              </div>
               <button
                 onClick={copyReferralCode}
-                className="text-xs sm:text-sm font-bold text-blue-600 mt-1 sm:mt-2 flex items-center gap-1 sm:gap-2 hover:opacity-80 transition truncate max-w-full"
+                className="flex items-center gap-2 group"
               >
-                <span className="truncate">{user?.referralCode}</span>
-                <Copy size={12} className="flex-shrink-0" />
+                <span className="text-sm font-bold text-blue-600">{user?.referralCode}</span>
+                {copied ? (
+                  <Check size={16} className="text-green-600" />
+                ) : (
+                  <Copy size={16} className="text-slate-400 group-hover:text-blue-600 transition-colors" />
+                )}
               </button>
-              {copied && <p className="text-xs text-green-500 mt-1">Copied!</p>}
+              {copied && <p className="text-xs text-green-600 mt-1">Copied!</p>}
             </div>
           </div>
 
-          {/* Stats Cards */}
-          <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:gap-4 mb-4 sm:mb-6">
-            {loadingData ? (
-              <div className="col-span-2 text-center py-6 sm:py-8">
-                <div className="animate-spin rounded-full h-6 w-6 sm:h-8 sm:w-8 border-b-2 border-blue-600 mx-auto mb-2"></div>
-                <p className="text-xs sm:text-sm text-slate-600">Loading stats...</p>
+          {/* Stats Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
+              {loadingData ? (
+              <div className="col-span-3 bg-white rounded-xl p-8 border border-slate-200 shadow-sm">
+                <div className="flex flex-col items-center justify-center">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-3"></div>
+                  <p className="text-sm text-slate-600">Loading statistics...</p>
+                </div>
               </div>
             ) : (
               stats.map((stat, idx) => (
-                <div key={idx} className={`bg-white rounded-2xl p-4 sm:p-5 lg:p-6 border-2 border-slate-200 hover:border-blue-400 hover:shadow-xl transition-all duration-300 ${idx === stats.length - 1 ? 'col-span-2' : ''}`}>
-                  <div className="mb-2 sm:mb-3 inline-flex p-3 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500 text-white">
-                    {stat.icon === 'card' && <CreditCardIcon className="w-5 h-5 sm:w-6 sm:h-6" />}
-                    {stat.icon === 'chart' && <ChartBarIcon className="w-5 h-5 sm:w-6 sm:h-6" />}
-                    {stat.icon === 'users' && <UserGroupIcon className="w-5 h-5 sm:w-6 sm:h-6" />}
+                <div key={idx} className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="p-3 bg-slate-50 rounded-xl">
+                      {stat.icon === 'card' && <CreditCardIcon className="w-6 h-6 text-black" />}
+                      {stat.icon === 'chart' && <ChartBarIcon className="w-6 h-6 text-black" />}
+                      {stat.icon === 'users' && <UserGroupIcon className="w-6 h-6 text-black" />}
+                    </div>
+                    <p className="text-xs font-medium text-slate-600 mb-0">{stat.label}</p>
                   </div>
-                  <p className="text-xs sm:text-sm truncate text-slate-600">{stat.label}</p>
-                  <p className="text-base sm:text-lg lg:text-xl font-bold mt-1 sm:mt-2 truncate text-slate-900">{stat.value}</p>
+                  <p className="text-xl font-bold text-slate-900">{stat.value}</p>
                 </div>
               ))
             )}
           </div>
 
-          {/* Main Content Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mb-4 sm:mb-6">
-            {/* Data Bundles */}
+          {/* Main Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Data Bundles Section */}
             <div className="lg:col-span-2">
-              <div className="bg-white rounded-2xl p-4 sm:p-6 lg:p-8 border-2 border-slate-200 hover:border-slate-300 hover:shadow-xl transition-all duration-300">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-6">
-                  <h2 className="text-lg sm:text-xl lg:text-2xl font-bold truncate text-slate-900">Available Data Bundles</h2>
+              <div className="bg-white rounded-xl border border-slate-200 shadow-sm">
+                <div className="p-6 border-b border-slate-200">
+                  <h2 className="text-lg font-bold text-slate-900">Available Data Bundles</h2>
+                  <p className="text-sm text-slate-600 mt-1">Choose from our active data plans</p>
                 </div>
-                {loadingBundles ? (
-                  <div className="text-center py-6 sm:py-8">
-                    <div className="animate-spin rounded-full h-6 w-6 sm:h-8 sm:w-8 border-b-2 border-blue-600 mx-auto mb-2"></div>
-                    <p className="text-xs sm:text-sm text-slate-600">Loading bundles...</p>
-                  </div>
-                ) : dataBundles.length === 0 ? (
-                  <div className="text-center py-6 sm:py-8">
-                    <p className="text-xs sm:text-sm text-slate-600">No active data plans available</p>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:gap-4">
-                    {dataBundles.map(bundle => (
-                      <Link 
-                        key={bundle._id} 
-                        to={`/buy-data?planId=${bundle._id}&planName=${encodeURIComponent(bundle.planName)}&dataSize=${encodeURIComponent(bundle.dataSize)}&price=${bundle.sellingPrice}&network=${bundle.network}`}
-                        className="p-3 sm:p-4 rounded-xl border-2 border-slate-200 cursor-pointer hover:border-blue-400 hover:shadow-lg bg-white transition-all duration-300">
-                        <div className="mb-2 sm:mb-3">
-                          <div className="flex justify-between items-start gap-2 mb-2">
-                            <div>
-                              <p className="text-base sm:text-lg font-bold truncate text-slate-900">{bundle.dataSize}</p>
-                              <p className="text-xs sm:text-sm truncate text-slate-600">
-                                {bundle.validity}
-                              </p>
-                            </div>
-                            <span className="text-xs px-2 py-1 rounded-lg whitespace-nowrap flex-shrink-0 bg-gradient-to-r from-yellow-500 to-yellow-600 text-white font-bold">
-                              {bundle.network}
-                            </span>
+                <div className="p-6">
+                  {loadingBundles ? (
+                    <div className="flex flex-col items-center justify-center py-12">
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-3"></div>
+                      <p className="text-sm text-slate-600">Loading bundles...</p>
+                    </div>
+                  ) : dataBundles.length === 0 ? (
+                    <div className="text-center py-12">
+                      <p className="text-sm text-slate-600">No active data plans available</p>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-4">
+                      {dataBundles.map(bundle => (
+                        <Link
+                          key={bundle._id}
+                          to={`/buy-data?planId=${bundle._id}&planName=${encodeURIComponent(bundle.planName)}&dataSize=${encodeURIComponent(bundle.dataSize)}&price=${bundle.sellingPrice}&network=${bundle.network}`}
+                          className="group relative p-4 rounded-lg border border-slate-200 hover:border-blue-500 hover:shadow-md transition-all duration-200 bg-white"
+                        >
+                          <div className="absolute top-3 right-3">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-600 text-white shadow-sm">{bundle.network}</span>
                           </div>
-                        </div>
-                        <div className="flex justify-between items-end gap-2">
-                          <p className="text-sm sm:text-base font-bold text-blue-600 whitespace-nowrap">
-                            GHS {bundle.sellingPrice.toFixed(2)}
-                          </p>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                )}
+
+                          <div className="mb-4">
+                            <p className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors">{bundle.dataSize}</p>
+                            {/* <p className="text-xs text-slate-500 mt-0.5">{bundle.validity}</p> */}
+                          </div>
+
+                          <div className="flex items-center justify-between">
+                            <p className="text-lg font-bold text-blue-600">GHS {bundle.sellingPrice.toFixed(2)}</p>
+                            <div className="text-slate-400 group-hover:text-blue-600 transition-colors">
+                              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                              </svg>
+                            </div>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 
             {/* Sidebar */}
-            <div className="space-y-4 sm:space-y-6">
+            <div className="space-y-6">
               {/* Quick Actions */}
-              <div className="bg-white rounded-2xl p-4 sm:p-6 border-2 border-slate-200 hover:border-slate-300 hover:shadow-xl transition-all duration-300">
-                <h3 className="font-bold text-sm sm:text-base mb-3 sm:mb-4 text-slate-900">Quick Actions</h3>
+              <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+                <h3 className="font-bold text-sm text-slate-900 mb-4">Quick Actions</h3>
                 <div className="space-y-2">
-                  <Link to="/buy-data" className="flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-lg bg-gradient-to-r from-blue-50 to-purple-50 hover:shadow-lg transition cursor-pointer border border-blue-200">
-                    <Zap size={16} className="flex-shrink-0 sm:w-[18px] sm:h-[18px] text-blue-600" />
-                    <span className="text-xs sm:text-sm truncate font-medium text-slate-900">Buy Data</span>
+                  <Link to="/buy-data" className="flex items-center gap-3 p-3 rounded-lg bg-slate-50 hover:bg-blue-50 hover:border-blue-200 border border-slate-200 transition-all group">
+                    <div className="p-2 bg-blue-100 rounded-lg group-hover:bg-blue-600 transition-colors">
+                      <Zap size={16} className="text-blue-600 group-hover:text-white transition-colors" />
+                    </div>
+                    <span className="text-sm font-medium text-slate-900">Buy Data</span>
                   </Link>
-                  <Link to="/topup" className="flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-lg bg-gradient-to-r from-blue-50 to-purple-50 hover:shadow-lg transition cursor-pointer border border-blue-200">
-                    <TrendingUp size={16} className="flex-shrink-0 sm:w-[18px] sm:h-[18px] text-blue-600" />
-                    <span className="text-xs sm:text-sm truncate font-medium text-slate-900">Top Up Wallet</span>
+                  <Link to="/topup" className="flex items-center gap-3 p-3 rounded-lg bg-slate-50 hover:bg-blue-50 hover:border-blue-200 border border-slate-200 transition-all group">
+                    <div className="p-2 bg-blue-100 rounded-lg group-hover:bg-blue-600 transition-colors">
+                      <TrendingUp size={16} className="text-blue-600 group-hover:text-white transition-colors" />
+                    </div>
+                    <span className="text-sm font-medium text-slate-900">Top Up Wallet</span>
                   </Link>
-                  <Link to="/transactions" className="flex items-center gap-2 sm:gap-3 p-2 sm:p-3 rounded-lg bg-gradient-to-r from-blue-50 to-purple-50 hover:shadow-lg transition cursor-pointer border border-blue-200">
-                    <Clock size={16} className="flex-shrink-0 sm:w-[18px] sm:h-[18px] text-blue-600" />
-                    <span className="text-xs sm:text-sm truncate font-medium text-slate-900">View History</span>
+                  <Link to="/transactions" className="flex items-center gap-3 p-3 rounded-lg bg-slate-50 hover:bg-blue-50 hover:border-blue-200 border border-slate-200 transition-all group">
+                    <div className="p-2 bg-blue-100 rounded-lg group-hover:bg-blue-600 transition-colors">
+                      <Clock size={16} className="text-blue-600 group-hover:text-white transition-colors" />
+                    </div>
+                    <span className="text-sm font-medium text-slate-900">View History</span>
                   </Link>
                 </div>
               </div>
 
-              {/* Referral Bonus */}
-              <div className="bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 rounded-2xl p-4 sm:p-6 shadow-xl">
-                <h3 className="font-bold text-sm sm:text-base mb-3 sm:mb-4 text-white">Referral Bonus</h3>
-                <p className="text-xs sm:text-sm mb-3 sm:mb-4 line-clamp-3 text-blue-100">
+              {/* Referral Bonus Card */}
+              <div className="bg-blue-600 rounded-xl shadow-lg p-6">
+                <h3 className="font-bold text-sm text-white mb-3">Referral Rewards</h3>
+                <p className="text-sm text-blue-100 mb-4">
                   {referralSettings
-                    ? `Earn GHS ${referralSettings.amountPerReferral} for every friend you refer. Share your code and grow your balance!`
-                    : 'Earn rewards for every friend you refer. Share your code and grow your balance!'}
+                    ? `Earn GHS ${referralSettings.amountPerReferral} for every friend you refer!`
+                    : 'Earn rewards for every friend you refer!'}
                 </p>
                 <button
                   onClick={copyReferralCode}
-                  className="w-full px-4 py-2.5 bg-white text-slate-900 rounded-xl font-semibold hover:shadow-lg transition-all duration-300 text-xs sm:text-sm"
+                  className="w-full px-4 py-2.5 bg-white text-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition-colors text-sm"
                 >
-                  Share Code
+                  Share Referral Code
                 </button>
               </div>
             </div>
           </div>
 
           {/* Recent Transactions */}
-          <div className="bg-white rounded-2xl p-4 sm:p-6 lg:p-8 border-2 border-slate-200 hover:border-slate-300 hover:shadow-xl transition-all duration-300">
-            <h2 className="text-lg sm:text-xl lg:text-2xl font-bold mb-4 sm:mb-6 text-slate-900">Recent Transactions</h2>
-            {loadingData ? (
-              <div className="text-center py-6 sm:py-8">
-                <div className="animate-spin rounded-full h-6 w-6 sm:h-8 sm:w-8 border-b-2 border-blue-600 mx-auto mb-2"></div>
-                <p className="text-xs sm:text-sm text-slate-600">Loading transactions...</p>
-              </div>
-            ) : recentTransactions.length === 0 ? (
-              <div className="text-center py-6 sm:py-8">
-                <p className="text-xs sm:text-sm text-slate-600">No transactions yet</p>
-              </div>
-            ) : (
-              <>
-                {/* Desktop Table */}
-                <div className="hidden md:block overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <thead>
-                      <tr style={{borderBottom: '2px solid #e5e7eb'}}>
-                        <th className="text-left py-3 px-4 font-medium text-slate-600">Type</th>
-                        <th className="text-left py-3 px-4 font-medium text-slate-600">Amount</th>
-                        <th className="text-left py-3 px-4 font-medium text-slate-600">Date</th>
-                        <th className="text-left py-3 px-4 font-medium" style={{color: 'var(--text-secondary)'}}>Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {recentTransactions.map(tx => (
-                        <tr key={tx.id} style={{borderBottom: '1px solid var(--border-color)'}}>
-                          <td className="py-3 px-4 truncate max-w-[200px]">{tx.type}</td>
-                          <td className="py-3 px-4 font-medium whitespace-nowrap" style={{color: tx.rawAmount < 0 ? '#ef4444' : '#22c55e'}}>
-                            {tx.amount}
-                          </td>
-                          <td className="py-3 px-4 whitespace-nowrap">{tx.date}</td>
-                          <td className="py-3 px-4">
-                            <span className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap inline-block ${
-                              tx.statusRaw === 'completed' 
-                                ? 'bg-green-100 text-green-700'
-                                : tx.statusRaw === 'failed'
-                                ? 'bg-red-100 text-red-700'
-                                : 'bg-yellow-100 text-yellow-700'
-                            }`}>
-                              ✓ {tx.status}
-                            </span>
-                          </td>
+          <div className="bg-white rounded-xl border border-slate-200 shadow-sm mt-6">
+            <div className="p-6 border-b border-slate-200">
+              <h2 className="text-lg font-bold text-slate-900">Recent Transactions</h2>
+              <p className="text-sm text-slate-600 mt-1">Your latest activity</p>
+            </div>
+            <div className="p-6">
+              {loadingData ? (
+                <div className="flex flex-col items-center justify-center py-12">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-3"></div>
+                  <p className="text-sm text-slate-600">Loading transactions...</p>
+                </div>
+              ) : recentTransactions.length === 0 ? (
+                <div className="text-center py-12">
+                  <p className="text-sm text-slate-600">No transactions yet</p>
+                </div>
+              ) : (
+                <>
+                  {/* Desktop Table */}
+                  <div className="hidden md:block overflow-x-auto">
+                    <table className="w-full">
+                      <thead>
+                        <tr className="border-b border-slate-200">
+                          <th className="text-left py-3 px-4 text-xs font-semibold text-slate-600 uppercase tracking-wider">Type</th>
+                          <th className="text-left py-3 px-4 text-xs font-semibold text-slate-600 uppercase tracking-wider">Amount</th>
+                          <th className="text-left py-3 px-4 text-xs font-semibold text-slate-600 uppercase tracking-wider">Date</th>
+                          <th className="text-left py-3 px-4 text-xs font-semibold text-slate-600 uppercase tracking-wider">Status</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody>
+                        {recentTransactions.map(tx => (
+                          <tr key={tx.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                            <td className="py-4 px-4">
+                              <p className="text-sm font-medium text-slate-900">{tx.type}</p>
+                            </td>
+                            <td className="py-4 px-4">
+                              <p className={`text-sm font-bold ${tx.rawAmount < 0 ? 'text-red-600' : 'text-green-600'}`}>
+                                {tx.amount}
+                              </p>
+                            </td>
+                            <td className="py-4 px-4">
+                              <p className="text-sm text-slate-600">{tx.date}</p>
+                            </td>
+                            <td className="py-4 px-4">
+                              <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                                tx.statusRaw === 'completed' 
+                                  ? 'bg-green-100 text-green-700'
+                                  : tx.statusRaw === 'failed'
+                                  ? 'bg-red-100 text-red-700'
+                                  : 'bg-yellow-100 text-yellow-700'
+                              }`}>
+                                {tx.status}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
 
-                {/* Mobile Cards */}
-                <div className="md:hidden space-y-3">
-                  {recentTransactions.map(tx => (
-                    <div key={tx.id} className="p-3 rounded-lg" style={{backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)'}}>
-                      <div className="flex justify-between items-start gap-2 mb-2">
-                        <span className="text-xs sm:text-sm font-medium truncate flex-1">{tx.type}</span>
-                        <span className={`text-xs sm:text-sm font-bold whitespace-nowrap flex-shrink-0 ${tx.rawAmount < 0 ? 'text-red-500' : 'text-green-500'}`}>
-                          {tx.amount}
-                        </span>
+                  {/* Mobile Cards */}
+                  <div className="md:hidden space-y-3">
+                    {recentTransactions.map(tx => (
+                      <div key={tx.id} className="p-4 rounded-lg bg-slate-50 border border-slate-200">
+                        <div className="flex justify-between items-start mb-2">
+                          <span className="text-sm font-medium text-slate-900">{tx.type}</span>
+                          <span className={`text-sm font-bold ${tx.rawAmount < 0 ? 'text-red-600' : 'text-green-600'}`}>
+                            {tx.amount}
+                          </span>
+                        </div>
+                        <div className="flex justify-between items-center text-xs">
+                          <span className="text-slate-600">{tx.date}</span>
+                          <span className={`px-2 py-1 rounded-full font-medium ${
+                            tx.statusRaw === 'completed' 
+                              ? 'bg-green-100 text-green-700'
+                              : tx.statusRaw === 'failed'
+                              ? 'bg-red-100 text-red-700'
+                              : 'bg-yellow-100 text-yellow-700'
+                          }`}>
+                            {tx.status}
+                          </span>
+                        </div>
                       </div>
-                      <div className="flex justify-between items-center gap-2 text-xs" style={{color: 'var(--text-secondary)'}}>
-                        <span className="truncate">{tx.date}</span>
-                        <span className={`px-2 py-0.5 rounded-full text-xs font-medium whitespace-nowrap flex-shrink-0 ${
-                          tx.statusRaw === 'completed' 
-                            ? 'bg-green-100 text-green-700'
-                            : tx.statusRaw === 'failed'
-                            ? 'bg-red-100 text-red-700'
-                            : 'bg-yellow-100 text-yellow-700'
-                        }`}>
-                          {tx.status}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
 
-                <div className="mt-4 text-center">
-                  <Link to="/transactions" className="btn btn-ghost text-xs sm:text-sm">
-                    View All Transactions
-                  </Link>
-                </div>
-              </>
-            )}
+                  <div className="mt-6 text-center">
+                    <Link to="/transactions" className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors">
+                      View All Transactions
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </Link>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </div>

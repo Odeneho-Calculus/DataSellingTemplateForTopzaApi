@@ -33,7 +33,7 @@ export default function Home() {
   useMetaTags({
     title: 'Buy Data Bundles Online',
     description: 'Get instant access to MTN, Telecel, and AirtelTigo data bundles. No hidden fees, transparent pricing, guaranteed delivery.',
-    url: `${import.meta.env.VITE_APP_URL || 'https://desnethub.onrender.com'}/`,
+    url: `${import.meta.env.VITE_APP_URL || 'https://OtessData.onrender.com'}/`,
     type: 'website',
   });
 
@@ -276,7 +276,7 @@ export default function Home() {
       {/* Features */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-10">
-          <h2 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-3">Why Choose Desnethub?</h2>
+          <h2 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-3">Why Choose OtessData?</h2>
           <p className="text-lg text-slate-600">We deliver quality, reliability, and savings</p>
         </div>
 
@@ -351,7 +351,7 @@ export default function Home() {
             <div className="relative z-10 text-center">
               <h2 className="text-4xl sm:text-5xl font-bold text-white mb-4">Start Saving Today</h2>
               <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-                Enjoy reliable, affordable mobile data with Desnethub. Simple, secure, and transparent pricing for everyone.
+                Enjoy reliable, affordable mobile data with OtessData. Simple, secure, and transparent pricing for everyone.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link to="/register" className="px-8 py-4 bg-white text-slate-900 rounded-xl font-semibold hover:shadow-2xl transition-all duration-300">
@@ -369,7 +369,7 @@ export default function Home() {
       {/* Footer */}
       <div className="border-t border-slate-200 mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
-          <p className="text-slate-600">© 2025 Desnethub. All rights reserved.</p>
+          <p className="text-slate-600">© 2025 OtessData. All rights reserved.</p>
         </div>
       </div>
     </div>

@@ -150,14 +150,14 @@ export default function BuyData() {
 
   return (
     <UserLayout>
-      <div className="min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50">
+      <div className="min-h-screen w-full overflow-x-hidden bg-slate-50">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-4 sm:py-6 lg:py-8">
           {/* Page Header with Balance */}
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 sm:mb-8">
             <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold">Buy Data Bundles</h1>
-            <div className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-3 sm:p-4 shadow-lg">
-              <p className="text-xs sm:text-sm text-blue-100 mb-1">Current Balance</p>
-              <p className="text-2xl sm:text-3xl font-bold text-white">
+            <div className="w-full sm:w-auto bg-white rounded-xl p-3 sm:p-4 border border-slate-200">
+              <p className="text-xs sm:text-sm text-slate-600 mb-1">Current Balance</p>
+              <p className="text-2xl sm:text-3xl font-bold text-slate-900">
                 GHS {user?.balance?.toFixed(2) || '0.00'}
               </p>
             </div>
@@ -213,7 +213,7 @@ export default function BuyData() {
                           : 'border-transparent text-slate-600 hover:text-slate-900'
                       }`}
                     >
-                      <Wifi size={16} className="inline mr-2" />
+                      <Wifi size={16} className="inline-block mr-2 text-black" />
                       {network}
                     </button>
                   ))}
@@ -221,7 +221,7 @@ export default function BuyData() {
               </div>
 
               {/* Available Bundles */}
-              <div className="bg-white rounded-2xl p-4 sm:p-6 lg:p-8 mb-4 sm:mb-6 lg:mb-8 border-2 border-slate-200 hover:border-slate-300 hover:shadow-xl transition-all duration-300">
+              <div className="bg-white rounded-2xl p-4 sm:p-6 lg:p-8 mb-4 sm:mb-6 lg:mb-8 border border-slate-200 transition-all duration-150">
                 <h2 className="text-lg sm:text-xl lg:text-2xl font-bold mb-4 sm:mb-6 text-slate-900">
                   <span className="hidden sm:inline">{selectedNetwork} Bundles</span>
                   <span className="sm:hidden truncate">{selectedNetwork}</span>
@@ -231,51 +231,39 @@ export default function BuyData() {
                 ) : (
                   <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:gap-4">
                     {currentBundles.map(bundle => (
-                      <div 
-                        key={bundle._id} 
-                        className={`p-3 sm:p-4 rounded-xl border-2 transition-all ${
-                          bundle.inStock 
-                            ? 'cursor-pointer hover:border-blue-400 hover:shadow-lg border-slate-200 bg-white' 
-                            : 'opacity-50 cursor-not-allowed border-slate-200 bg-white'
-                        }`}
+                      <div
+                        key={bundle._id}
+                        className={`group relative p-3 sm:p-4 rounded-xl border border-slate-200 transition-all bg-white ${bundle.inStock ? 'cursor-pointer' : 'opacity-60 cursor-not-allowed'}`}
                         onClick={() => bundle.inStock && handlePurchaseClick(bundle)}
                       >
+                        <div className="absolute top-3 right-3">
+                          {bundle.inStock ? (
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-sm">{bundle.network}</span>
+                          ) : (
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-600">Out of Stock</span>
+                          )}
+                        </div>
+
                         <div className="mb-2 sm:mb-3">
-                          <div className="flex justify-between items-start gap-2 mb-2">
+                          <div className="flex items-start justify-between gap-2">
                             <div>
                               <p className="text-base sm:text-lg font-bold truncate text-slate-900">{bundle.dataSize}</p>
-                              <p className="text-xs sm:text-sm truncate text-slate-600">
-                                {bundle.validity}
-                              </p>
+                              <p className="text-xs sm:text-sm truncate text-slate-500 mt-0.5">{bundle.validity}</p>
                             </div>
-                            {!bundle.inStock ? (
-                              <span className="text-xs px-2 py-1 rounded-lg whitespace-nowrap flex-shrink-0 bg-red-100 text-red-600 font-semibold">
-                                Out of Stock
-                              </span>
-                            ) : (
-                              <span className="text-xs px-2 py-1 rounded-lg whitespace-nowrap flex-shrink-0 bg-gradient-to-r from-yellow-500 to-yellow-600 text-white font-bold">
-                                {bundle.network}
-                              </span>
-                            )}
                           </div>
                         </div>
+
                         <div className="flex justify-between items-end gap-2">
-                          <p className="text-sm sm:text-base font-bold text-blue-600 whitespace-nowrap">
-                            GHS {bundle.sellingPrice.toFixed(2)}
-                          </p>
+                          <p className="text-sm sm:text-base font-bold text-blue-600 whitespace-nowrap">GHS {bundle.sellingPrice.toFixed(2)}</p>
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
                               handlePurchaseClick(bundle);
                             }}
                             disabled={!bundle.inStock}
-                            className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center flex-shrink-0 transition ${
-                              bundle.inStock 
-                                ? 'bg-gradient-to-r from-blue-600 to-purple-600 hover:shadow-lg text-white' 
-                                : 'bg-slate-300 text-slate-500 cursor-not-allowed opacity-50'
-                            }`}
+                            className={`w-8 h-8 sm:w-9 sm:h-9 rounded-md flex items-center justify-center flex-shrink-0 transition ${bundle.inStock ? 'bg-blue-600 text-white' : 'bg-slate-300 text-slate-500 cursor-not-allowed'}`}
                           >
-                            <ShoppingCart size={16} className="sm:w-5 sm:h-5" />
+                            <ShoppingCart size={16} className="sm:w-4 sm:h-4" />
                           </button>
                         </div>
                       </div>

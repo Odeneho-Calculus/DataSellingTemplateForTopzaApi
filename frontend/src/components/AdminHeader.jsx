@@ -31,7 +31,7 @@ export default function AdminHeader() {
                   textShadow: '0 4px 6px rgba(37, 99, 235, 0.3)',
                   filter: 'drop-shadow(2px 2px 4px rgba(147, 51, 234, 0.2))',
                   letterSpacing: '0.025em'
-                }}>Desnethub</div>
+                }}>OtessData</div>
                 <div className="text-xs text-slate-600 font-semibold">ADMIN</div>
               </div>
             </Link>

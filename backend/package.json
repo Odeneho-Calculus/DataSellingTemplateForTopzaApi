@@ -1,7 +1,7 @@
 {
-  "name": "Desnethub-backend",
+  "name": "OtessData-backend",
   "version": "2.0.0",
-  "description": "Backend API for Desnethub - Express.js + MongoDB",
+  "description": "Backend API for OtessData - Express.js + MongoDB",
   "main": "src/server.js",
   "scripts": {
     "dev": "nodemon",

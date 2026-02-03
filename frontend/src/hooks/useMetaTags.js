@@ -2,8 +2,8 @@ export const useMetaTags = (config = {}) => {
   const {
     title = 'Buy Data Bundles Online',
     description = 'Get instant access to MTN, Telecel, and AirtelTigo data bundles. No hidden fees, transparent pricing, guaranteed delivery.',
-    image = `${import.meta.env.VITE_APP_URL || 'https://desnethub.onrender.com'}/og-image.png`,
-    url = import.meta.env.VITE_APP_URL || 'https://desnethub.onrender.com',
+    image = `${import.meta.env.VITE_APP_URL || 'https://OtessData.onrender.com'}/og-image.png`,
+    url = import.meta.env.VITE_APP_URL || 'https://OtessData.onrender.com',
     type = 'website',
   } = config;
 
@@ -36,19 +36,19 @@ export const useMetaTags = (config = {}) => {
     setMetaTag('og:title', title);
     setMetaTag('og:description', description);
     setMetaTag('og:type', type);
-    setMetaTag('og:site_name', 'Desnethub');
+    setMetaTag('og:site_name', 'OtessData');
     setMetaTag('og:url', url);
     setMetaTag('og:image', image);
     setMetaTag('og:image:width', '1200');
     setMetaTag('og:image:height', '630');
-    setMetaTag('og:image:alt', 'Desnethub - Data Bundles & Mobile Credit Platform');
+    setMetaTag('og:image:alt', 'OtessData - Data Bundles & Mobile Credit Platform');
 
     // Twitter Card tags
     setNameTag('twitter:card', 'summary_large_image');
     setNameTag('twitter:title', title);
     setNameTag('twitter:description', description);
     setNameTag('twitter:image', image);
-    setNameTag('twitter:site', '@desnethub');
+    setNameTag('twitter:site', '@OtessData');
 
     // Additional meta tags
     setNameTag('description', description);
