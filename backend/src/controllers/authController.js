@@ -1,4 +1,6 @@
 const User = require('../models/User');
+const Referral = require('../models/Referral');
+const ReferralSettings = require('../models/ReferralSettings');
 const jwt = require('jsonwebtoken');
 const { createNotification } = require('./notificationController');
 
@@ -10,7 +12,7 @@ const generateToken = (id) => {
 
 exports.register = async (req, res) => {
   try {
-    const { email, password, name, phone } = req.body;
+    const { email, password, name, phone, referralCode } = req.body;
 
     if (!email || !password || !name) {
       return res.status(400).json({ 
@@ -27,7 +29,32 @@ exports.register = async (req, res) => {
       });
     }
 
-    const user = await User.create({ email, password, name, phone });
+    let referredBy = null;
+    if (referralCode) {
+      const referrer = await User.findOne({ referralCode: referralCode.toUpperCase() });
+      if (referrer) {
+        referredBy = referrer._id;
+      }
+    }
+
+    const user = await User.create({ 
+      email, 
+      password, 
+      name, 
+      phone,
+      referredBy 
+    });
+
+    if (referredBy) {
+      const settings = await ReferralSettings.findOne() || { amountPerReferral: 1 };
+      await Referral.create({
+        referrer: referredBy,
+        referredUser: user._id,
+        amount: settings.amountPerReferral,
+        status: 'pending'
+      });
+    }
+
     const token = generateToken(user._id);
 
     await createNotification({

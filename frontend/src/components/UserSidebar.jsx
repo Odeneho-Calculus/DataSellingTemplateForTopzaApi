@@ -41,10 +41,10 @@ export default function UserSidebar({ isOpen, onClose }) {
                   to={item.path}
                   onClick={() => onClose()}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl transition ${
-                    active
-                      ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-md'
-                      : 'text-slate-600 hover:bg-slate-50'
-                  }`}
+                      active
+                        ? 'bg-blue-600 text-white shadow-md'
+                        : 'text-slate-600 hover:bg-slate-50'
+                    }`}
                 >
                   <Icon size={20} />
                   <span className="font-medium">{item.label}</span>

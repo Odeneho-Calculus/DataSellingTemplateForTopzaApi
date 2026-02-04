@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 import { User, Mail, Phone, Copy, Shield, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import UserLayout from '../components/UserLayout';

@@ -20,13 +20,6 @@ const {
   bulkDeleteTransactionsByStatus,
   getPurchases,
   getOrders,
-  getAllReferrals,
-  getReferralStats,
-  updateReferralEarnings,
-  resetReferralCode,
-  resetAllReferralEarnings,
-  getReferralSettings,
-  updateReferralSettings,
   syncOrderStatusesFromTopza,
   updateOrderStatus,
   deleteOrder,
@@ -34,6 +27,13 @@ const {
   getTopzaWalletSettings,
   getTopzaWalletTransactions,
 } = require('../controllers/adminController');
+
+const {
+  getAllReferrals,
+  updateReferralStatus,
+  getReferralSettings,
+  updateReferralSettings
+} = require('../controllers/referralController');
 
 router.use(protect, adminOnly);
 
@@ -62,11 +62,8 @@ router.post('/orders/bulk-delete', bulkDeleteOrdersByStatus);
 
 router.get('/referrals/settings', getReferralSettings);
 router.patch('/referrals/settings', updateReferralSettings);
-router.get('/referrals/stats', getReferralStats);
 router.get('/referrals', getAllReferrals);
-router.patch('/referrals/:id/earnings', updateReferralEarnings);
-router.patch('/referrals/:id/reset-code', resetReferralCode);
-router.patch('/referrals/reset-all/earnings', resetAllReferralEarnings);
+router.patch('/referrals/:referralId/status', updateReferralStatus);
 
 router.get('/topza/settings', getTopzaWalletSettings);
 router.get('/topza/transactions', getTopzaWalletTransactions);

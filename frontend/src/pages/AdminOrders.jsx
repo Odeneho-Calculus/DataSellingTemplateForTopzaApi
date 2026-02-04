@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Eye, Edit2, Trash2, X, AlertCircle, Search, RefreshCw, ShoppingCart, CheckCircle, Clock, XCircle, TrendingUp, Database } from 'lucide-react';
 import AdminSidebar from '../components/AdminSidebar';
 import ConfirmDialog from '../components/ConfirmDialog';
-import { useSidebar } from '../context/SidebarContext';
+import { useSidebar } from '../hooks/useSidebar';
 import { admin as adminAPI } from '../services/api';
 
 export default function AdminOrders() {
@@ -26,6 +26,7 @@ export default function AdminOrders() {
 
   const [newStatus, setNewStatus] = useState('pending');
   const [adminNotes, setAdminNotes] = useState('');
+  // eslint-disable-next-line no-unused-vars
   const [bulkDeleteStatus, setBulkDeleteStatus] = useState('pending');
   const [updateLoading, setUpdateLoading] = useState(false);
 

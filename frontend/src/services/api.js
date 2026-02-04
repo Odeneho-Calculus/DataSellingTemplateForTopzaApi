@@ -62,6 +62,8 @@ export const purchases = {
 export const user = {
   getProfile: () => api.get('/user/profile'),
   updateProfile: (data) => api.put('/user/profile', data),
+  getReferralStats: () => api.get('/user/referrals/stats'),
+  getReferralLeaderboard: () => api.get('/user/referrals/leaderboard'),
 };
 
 export const publicAPI = {
@@ -102,13 +104,10 @@ export const admin = {
   deleteOrder: (id) => api.delete(`/admin/orders/${id}`),
   bulkDeleteOrdersByStatus: (status) =>
     api.post('/admin/orders/bulk-delete', { status }),
-  getReferralStats: () => api.get('/admin/referrals/stats'),
   getAllReferrals: (page = 1, limit = 10, search = '') =>
     api.get(`/admin/referrals?page=${page}&limit=${limit}&search=${search}`),
-  updateReferralEarnings: (id, earnings) =>
-    api.patch(`/admin/referrals/${id}/earnings`, { earnings }),
-  resetReferralCode: (id) => api.patch(`/admin/referrals/${id}/reset-code`),
-  resetAllReferralEarnings: () => api.patch('/admin/referrals/reset-all/earnings'),
+  updateReferralStatus: (id, status) =>
+    api.patch(`/admin/referrals/${id}/status`, { status }),
   getReferralSettings: () => api.get('/admin/referrals/settings'),
   updateReferralSettings: (settings) => api.patch('/admin/referrals/settings', settings),
   getTopzaWalletSettings: () => api.get('/admin/topza/settings'),

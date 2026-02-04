@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { RotateCcw, Trash2, AlertCircle, Eye, Database, TrendingUp, CheckCircle, Search } from 'lucide-react';
 import AdminSidebar from '../components/AdminSidebar';
 import ConfirmDialog from '../components/ConfirmDialog';
-import { useSidebar } from '../context/SidebarContext';
+import { useSidebar } from '../hooks/useSidebar';
 import { admin as adminAPI } from '../services/api';
 
 export default function AdminTransactions() {
@@ -22,7 +22,8 @@ export default function AdminTransactions() {
   const [showViewModal, setShowViewModal] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [showBulkDeleteConfirm, setShowBulkDeleteConfirm] = useState(false);
-  const [bulkDeleteStatus, setBulkDeleteStatus] = useState('pending');
+  const [bulkDeleteStatus] = useState('pending');
+  // eslint-disable-next-line no-unused-vars
   const [deleteLoading, setDeleteLoading] = useState(false);
 
   const fetchTransactions = useCallback(async () => {
@@ -153,7 +154,6 @@ export default function AdminTransactions() {
 
   const successCount = filteredTransactions.filter(t => t.status === 'successful').length;
   const pendingCount = filteredTransactions.filter(t => t.status === 'pending').length;
-  const failedCount = filteredTransactions.filter(t => t.status === 'failed').length;
   const totalAmount = filteredTransactions.reduce((sum, t) => sum + (t.amount || 0), 0);
 
   return (

@@ -38,6 +38,11 @@ const userSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    referredBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
+    },
     totalSpent: {
       type: Number,
       default: 0,

@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { RotateCcw, AlertCircle, RefreshCw, CheckCircle, DollarSign, Clock, Eye, X, Database } from 'lucide-react';
 import AdminSidebar from '../components/AdminSidebar';
 import ConfirmDialog from '../components/ConfirmDialog';
-import { useSidebar } from '../context/SidebarContext';
+import { useSidebar } from '../hooks/useSidebar';
 import { admin as adminAPI } from '../services/api';
 
 export default function AdminTopzaSettings() {

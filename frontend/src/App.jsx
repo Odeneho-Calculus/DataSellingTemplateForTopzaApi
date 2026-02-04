@@ -15,6 +15,7 @@ import Orders from './pages/Orders';
 import Transactions from './pages/Transactions';
 import TopUp from './pages/TopUp';
 import Profile from './pages/Profile';
+import Referrals from './pages/Referrals';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminUsers from './pages/AdminUsers';
 import AdminDataPlans from './pages/AdminDataPlans';
@@ -81,6 +82,14 @@ function AppContent() {
               element={
                 <ProtectedRoute>
                   <Profile />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/referrals"
+              element={
+                <ProtectedRoute>
+                  <Referrals />
                 </ProtectedRoute>
               }
             />

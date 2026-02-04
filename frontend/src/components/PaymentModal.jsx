@@ -22,7 +22,7 @@ export default function PaymentModal({ isOpen, onClose, accessCode, reference, a
           return;
         }
 
-        paystackRef.current = new window.PaystackPop();
+        paystackRef.current = window.PaystackPop;
         
         paystackRef.current.resumeTransaction(accessCode, {
           onSuccess: async () => {

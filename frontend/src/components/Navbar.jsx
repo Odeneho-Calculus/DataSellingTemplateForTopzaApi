@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { useSidebar } from '../context/SidebarContext';
+import { useAuth } from '../hooks/useAuth';
+import { useSidebar } from '../hooks/useSidebar';
 import { Menu, X } from 'lucide-react';
 import ProfileDropdown from './ProfileDropdown';
 
@@ -32,7 +32,7 @@ export default function Navbar() {
               </button>
             )}
             <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition flex-shrink-0">
-              <div className="font-bold text-lg bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 bg-clip-text text-transparent" style={{textShadow: '0 4px 8px rgba(59, 130, 246, 0.3)', filter: 'drop-shadow(2px 2px 4px rgba(59, 130, 246, 0.25)) drop-shadow(4px 4px 8px rgba(59, 130, 246, 0.15))'}}>
+              <div className="font-bold text-lg text-slate-900">
                 OtessData
               </div>
             </Link>
@@ -49,7 +49,7 @@ export default function Navbar() {
                   <Link to="/login" className="px-4 py-2 text-slate-700 font-medium rounded-lg hover:bg-slate-100 transition border border-slate-200">
                     Login
                   </Link>
-                  <Link to="/register" className="px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium rounded-lg hover:shadow-lg transition">
+                  <Link to="/register" className="px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:shadow transition">
                     Sign up
                   </Link>
                 </div>

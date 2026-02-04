@@ -9,10 +9,18 @@
     "start": "npm --prefix backend start",
     "test": "npm --prefix backend test && npm --prefix frontend test"
   },
-  "keywords": ["data", "bundle", "reseller", "mtn", "telecel", "airteltigo"],
+  "keywords": [
+    "data",
+    "bundle",
+    "reseller",
+    "mtn",
+    "telecel",
+    "airteltigo"
+  ],
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "concurrently": "^8.2.0"
+    "concurrently": "^8.2.0",
+    "typescript": "^5.9.3"
   }
 }

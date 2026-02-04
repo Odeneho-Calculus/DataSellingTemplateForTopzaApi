@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Eye, RotateCw } from 'lucide-react';
-import { purchases } from '../services/api';
+import { purchases, dataplans } from '../services/api';
 import UserLayout from '../components/UserLayout';
 
 export default function Orders() {
@@ -9,13 +9,28 @@ export default function Orders() {
   const [error, setError] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [networkFilter, setNetworkFilter] = useState('all');
+  const [availableNetworksFromPlans, setAvailableNetworksFromPlans] = useState([]);
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [showDetails, setShowDetails] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   useEffect(() => {
     fetchOrders();
+    fetchDataPlansNetworks();
   }, []);
+
+  const fetchDataPlansNetworks = async () => {
+    try {
+      const resp = await dataplans.list('', '', 1, 500);
+      // dataplans.list returns grouped networks under `grouped` similar to BuyData
+      const grouped = resp.grouped || {};
+      const keys = Object.keys(grouped);
+      setAvailableNetworksFromPlans(keys);
+    } catch (err) {
+      // ignore silently, networks will fall back to orders
+      console.error('Failed to load dataplans for networks', err);
+    }
+  };
 
   const fetchOrders = async () => {
     try {
@@ -39,8 +54,11 @@ export default function Orders() {
   };
 
   const getUniqueNetworks = () => {
-    const networks = new Set(orders.map(o => o.network).filter(Boolean));
-    return Array.from(networks).sort();
+    const fromOrders = new Set(orders.map(o => o.network).filter(Boolean));
+    const fromPlans = new Set(availableNetworksFromPlans.filter(Boolean));
+    // merge sets
+    const merged = new Set([...fromOrders, ...fromPlans]);
+    return Array.from(merged).sort();
   };
 
   const filteredOrders = orders.filter(order => {
@@ -81,7 +99,7 @@ export default function Orders() {
 
   return (
     <UserLayout>
-      <div className="min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50">
+      <div className="min-h-screen w-full overflow-x-hidden bg-slate-50">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-4 sm:py-6 lg:py-8">
           {/* Header */}
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 mb-4 sm:mb-6">

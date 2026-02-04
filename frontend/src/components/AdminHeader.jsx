@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { useSidebar } from '../context/SidebarContext';
+import { useAuth } from '../hooks/useAuth';
+import { useSidebar } from '../hooks/useSidebar';
 import { Menu } from 'lucide-react';
 import ProfileDropdown from './ProfileDropdown';
 

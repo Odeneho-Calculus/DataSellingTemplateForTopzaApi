@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { AlertCircle, Eye, EyeOff } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth';
+import { AlertCircle, Eye, EyeOff, UserPlus } from 'lucide-react';
 
 export default function Register() {
   const [name, setName] = useState('');
@@ -9,12 +9,22 @@ export default function Register() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [phone, setPhone] = useState('');
+  const [referralCode, setReferralCode] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { register } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const ref = params.get('ref');
+    if (ref) {
+      setReferralCode(ref.toUpperCase());
+    }
+  }, [location]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,20 +34,23 @@ export default function Register() {
     try {
       if (!name || !email || !password || !confirmPassword) {
         setError('Please fill in all fields');
+        setLoading(false);
         return;
       }
 
       if (password !== confirmPassword) {
         setError('Passwords do not match');
+        setLoading(false);
         return;
       }
 
       if (password.length < 6) {
         setError('Password must be at least 6 characters');
+        setLoading(false);
         return;
       }
 
-      const data = await register(email, password, name, phone);
+      const data = await register(email, password, name, phone, referralCode);
       if (data.user.role === 'admin') {
         navigate('/admin');
       } else {
@@ -181,6 +194,27 @@ export default function Register() {
                   >
                     {showConfirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                   </button>
+                </div>
+              </div>
+
+              {/* Referral Code Field */}
+              <div>
+                <label htmlFor="referralCode" className="block text-sm font-semibold text-slate-700 mb-2">
+                  Referral Code (Optional)
+                </label>
+                <div className="relative">
+                  <input
+                    id="referralCode"
+                    type="text"
+                    value={referralCode}
+                    onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+                    className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white focus:border-blue-500 transition-all duration-200 pr-12"
+                    placeholder="e.g. REF12345"
+                    disabled={loading}
+                  />
+                  <div className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">
+                    <UserPlus size={20} />
+                  </div>
                 </div>
               </div>
 

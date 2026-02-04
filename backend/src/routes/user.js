@@ -2,6 +2,10 @@ const express = require('express');
 const router = express.Router();
 const User = require('../models/User');
 const { protect } = require('../middleware/auth');
+const { 
+  getReferralStats, 
+  getReferralLeaderboard 
+} = require('../controllers/referralController');
 
 router.get('/profile', protect, async (req, res) => {
   try {
@@ -48,5 +52,8 @@ router.put('/profile', protect, async (req, res) => {
     res.status(500).json({ success: false, message: error.message });
   }
 });
+
+router.get('/referrals/stats', protect, getReferralStats);
+router.get('/referrals/leaderboard', getReferralLeaderboard);
 
 module.exports = router;

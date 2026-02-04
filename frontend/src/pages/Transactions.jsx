@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Eye, Download, Trash2, Lock, RotateCcw, X } from 'lucide-react';
 import { wallet, purchases } from '../services/api';
-import { useAuth } from '../context/AuthContext';
 import UserLayout from '../components/UserLayout';
 
 export default function Transactions() {
-  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
   const [perPage, setPerPage] = useState(10);

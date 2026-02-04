@@ -1140,6 +1140,7 @@ exports.getPublicStats = async (req, res) => {
         totalUsers,
         totalOrdersCompleted: completedOrders,
         successRate: parseFloat(successRate),
+        uptime: 99.9,
       },
     });
   } catch (error) {

@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Eye, Trash2, X, AlertCircle, Search, ShoppingCart, CheckCircle, Clock, DollarSign, Database } from 'lucide-react';
 import AdminSidebar from '../components/AdminSidebar';
 import ConfirmDialog from '../components/ConfirmDialog';
-import { useSidebar } from '../context/SidebarContext';
+import { useSidebar } from '../hooks/useSidebar';
 import { admin as adminAPI } from '../services/api';
 
 export default function AdminPurchases() {
@@ -21,6 +21,7 @@ export default function AdminPurchases() {
   const [selectedPurchase, setSelectedPurchase] = useState(null);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  // eslint-disable-next-line no-unused-vars
   const [updateLoading, setUpdateLoading] = useState(false);
 
   useEffect(() => {

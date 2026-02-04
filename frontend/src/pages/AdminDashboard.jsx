@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Users, TrendingUp, Activity, ShoppingCart, Gift, DollarSign, Zap, Clock, ArrowUpRight, ArrowDownLeft, AlertCircle, CheckCircle } from 'lucide-react';
 import AdminSidebar from '../components/AdminSidebar';
-import { useSidebar } from '../context/SidebarContext';
+import { useSidebar } from '../hooks/useSidebar';
 import { admin as adminAPI } from '../services/api';
 
 export default function AdminDashboard() {
@@ -72,9 +72,6 @@ export default function AdminDashboard() {
       action: () => navigate('/admin/referrals'),
     },
   ];
-
-  // Use a neutral gradient for all stat cards to keep a unified look
-  const neutralGradient = 'from-slate-50 to-white';
 
   return (
     <div className="flex h-screen">

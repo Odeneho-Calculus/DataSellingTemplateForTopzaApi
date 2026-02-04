@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Edit2, Trash2, RefreshCw, Eye, Database, TrendingUp, AlertCircle, CheckCircle, Search } from 'lucide-react';
 import AdminSidebar from '../components/AdminSidebar';
 import ConfirmDialog from '../components/ConfirmDialog';
 import ViewPlanModal from '../components/ViewPlanModal';
 import EditPricesModal from '../components/EditPricesModal';
-import { useSidebar } from '../context/SidebarContext';
+import { useSidebar } from '../hooks/useSidebar';
 import { dataplans } from '../services/api';
 
 export default function AdminDataPlans() {
@@ -34,9 +34,9 @@ export default function AdminDataPlans() {
   useEffect(() => {
     fetchDataPlans();
     fetchStats();
-  }, [page, selectedNetwork]);
+  }, [page, selectedNetwork, fetchDataPlans, fetchStats]);
 
-  const fetchDataPlans = async () => {
+  const fetchDataPlans = useCallback(async () => {
     try {
       setLoading(true);
       const response = await dataplans.list(selectedNetwork, '', page, 10);
@@ -49,9 +49,9 @@ export default function AdminDataPlans() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [selectedNetwork, page]);
 
-  const fetchStats = async () => {
+  const fetchStats = useCallback(async () => {
     try {
       const response = await dataplans.getStats(selectedNetwork || 'all');
       if (response.success) {
@@ -60,7 +60,7 @@ export default function AdminDataPlans() {
     } catch (err) {
       console.error('Failed to fetch stats:', err);
     }
-  };
+  }, [selectedNetwork]);
 
   const showMessage = (msg, isError = false) => {
     if (isError) {

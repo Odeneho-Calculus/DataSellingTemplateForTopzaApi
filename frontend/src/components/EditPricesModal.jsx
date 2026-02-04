@@ -1,16 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { X, DollarSign, TrendingUp } from 'lucide-react';
 
 export default function EditPricesModal({ plan, isOpen, onClose, onSave, loading = false }) {
-  const [costPrice, setCostPrice] = useState('');
-  const [sellingPrice, setSellingPrice] = useState('');
-
-  useEffect(() => {
-    if (plan && isOpen) {
-      setCostPrice(Number(plan.costPrice) || 0);
-      setSellingPrice(Number(plan.sellingPrice) || 0);
-    }
-  }, [plan, isOpen]);
+  const [costPrice] = useState(Number(plan?.costPrice) || 0);
+  const [sellingPrice, setSellingPrice] = useState(Number(plan?.sellingPrice) || 0);
 
   if (!isOpen || !plan) return null;
 

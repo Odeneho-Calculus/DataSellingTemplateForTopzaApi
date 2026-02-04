@@ -1,6 +1,6 @@
 import React from 'react';
 import UserSidebar from './UserSidebar';
-import { useSidebar } from '../context/SidebarContext';
+import { useSidebar } from '../hooks/useSidebar';
 
 export default function UserLayout({ children }) {
   const { sidebarOpen, closeSidebar } = useSidebar();

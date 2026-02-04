@@ -26,11 +26,11 @@
 
 @layer base {
   :root {
-    --bg-primary: #ffffff;
-    --bg-secondary: #f9fafb;
-    --text-primary: #111827;
-    --text-secondary: #6b7280;
-    --border-color: #e5e7eb;
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-color: #e2e8f0;
   }
 
   * {
@@ -87,15 +87,15 @@
 
   .btn-secondary {
     color: white;
-    background-color: #4b5563;
-  }
-
-  .btn-secondary:hover {
     background-color: #374151;
   }
 
-  .btn-secondary:active {
+  .btn-secondary:hover {
     background-color: #1f2937;
+  }
+
+  .btn-secondary:active {
+    background-color: #111827;
   }
 
   .btn-ghost {
@@ -122,19 +122,19 @@
 
   .card {
     @apply rounded-lg shadow-sm hover:shadow-md transition-shadow;
-    background-color: var(--bg-primary);
+    background-color: var(--bg-secondary);
     border: 1px solid var(--border-color);
   }
 
   .card-elevated {
     @apply rounded-lg shadow-md hover:shadow-lg transition-shadow;
-    background-color: var(--bg-primary);
+    background-color: var(--bg-secondary);
     border: 1px solid var(--border-color);
   }
 
   .input-field {
     @apply w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all;
-    background-color: var(--bg-primary);
+    background-color: var(--bg-secondary);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
   }
@@ -145,7 +145,7 @@
 
   .input-field:disabled {
     @apply cursor-not-allowed opacity-50;
-    background-color: var(--bg-secondary);
+    background-color: var(--bg-primary);
   }
 
   .label {
@@ -183,5 +183,13 @@
 
   .backdrop-blur-lg {
     @apply backdrop-blur-lg;
+  }
+
+  .panel {
+    @apply bg-white border border-slate-200 rounded-3xl shadow-sm;
+  }
+
+  .panel-tight {
+    @apply bg-white border border-slate-200 rounded-2xl shadow-sm;
   }
 }
