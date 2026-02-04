@@ -125,8 +125,17 @@ export default function Transactions() {
     }
   };
 
-  const handleDeleteTransaction = (tx) => {
-    setTransactions(prev => prev.filter(t => t.id !== tx.id));
+  const handleDeleteTransaction = async (tx) => {
+    if (!window.confirm('Are you sure you want to delete this transaction record?')) return;
+    
+    try {
+      const response = await wallet.deleteTransaction(tx.id);
+      if (response.success) {
+        setTransactions(prev => prev.filter(t => t.id !== tx.id));
+      }
+    } catch (error) {
+      alert(error.message || 'Failed to delete transaction');
+    }
   };
 
   const filteredTransactions = transactions.filter(tx => {

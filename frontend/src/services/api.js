@@ -46,6 +46,7 @@ export const wallet = {
   getTransactions: (limit = 50, offset = 0) =>
     api.get(`/wallet/transactions?limit=${limit}&offset=${offset}`),
   verifyTransactionStatus: (data) => api.post('/wallet/verify-transaction-status', data),
+  deleteTransaction: (id) => api.delete(`/wallet/transactions/${id}`),
 };
 
 export const purchases = {
