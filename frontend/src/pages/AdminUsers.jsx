@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Search, Edit2, Ban, Clock, Trash2, Eye, Info, RotateCcw, Users, AlertCircle, CheckCircle, TrendingUp } from 'lucide-react';
 import AdminSidebar from '../components/AdminSidebar';
 import ConfirmDialog from '../components/ConfirmDialog';
+import { UserViewModal, UserRoleModal, UserBanModal, UserSuspendModal } from '../components/AdminUserModals';
 import { useSidebar } from '../hooks/useSidebar';
 import { admin as adminAPI } from '../services/api';
 
@@ -504,177 +505,40 @@ export default function AdminUsers() {
         </div>
       </div>
 
-      {showViewModal && selectedUser && (
-        <div className="fixed inset-0 bg-transparent flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg p-6 max-w-md w-full max-h-96 overflow-y-auto">
-            <h2 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <Info className="w-5 h-5" />
-              User Information
-            </h2>
-            <div className="space-y-3">
-              <div><span className="font-medium text-slate-900">Name:</span> {selectedUser.name}</div>
-              <div><span className="font-medium text-slate-900">Email:</span> {selectedUser.email}</div>
-              <div><span className="font-medium text-slate-900">Balance:</span> GHS {selectedUser.balance?.toFixed(2) || '0.00'}</div>
-              <div><span className="font-medium text-slate-900">Role:</span> {selectedUser.role}</div>
-              <div><span className="font-medium text-slate-900">Status:</span> <span className={`px-2 py-1 rounded text-xs ${getStatusColor(selectedUser)}`}>{getStatusText(selectedUser)}</span></div>
-              <div><span className="font-medium text-slate-900">Active:</span> {selectedUser.isActive ? 'Yes' : 'No'}</div>
-              <div><span className="font-medium text-slate-900">Referral Code:</span> {selectedUser.referralCode}</div>
-              <div><span className="font-medium text-slate-900">Referral Earnings:</span> GHS {selectedUser.referralEarnings?.toFixed(2) || '0.00'}</div>
-              <div><span className="font-medium text-slate-900">Joined:</span> {new Date(selectedUser.createdAt).toLocaleDateString()}</div>
-              {selectedUser.status === 'banned' && selectedUser.banReason && (
-                <div><span className="font-medium text-slate-900">Ban Reason:</span> {selectedUser.banReason}</div>
-              )}
-              {selectedUser.status === 'suspended' && selectedUser.suspendedUntil && (
-                <div><span className="font-medium text-slate-900">Suspended Until:</span> {new Date(selectedUser.suspendedUntil).toLocaleDateString()}</div>
-              )}
-            </div>
-            <button
-              onClick={() => setShowViewModal(false)}
-              className="mt-6 w-full px-4 py-2 bg-slate-200 text-slate-900 rounded-lg"
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
+      <UserViewModal
+        isOpen={showViewModal}
+        onClose={() => setShowViewModal(false)}
+        user={selectedUser}
+        getStatusColor={getStatusColor}
+        getStatusText={getStatusText}
+      />
 
-      {showRoleModal && selectedUser && (
-        <div className="fixed inset-0 bg-transparent flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg p-6 max-w-sm w-full">
-            <h2 className="text-lg font-bold text-slate-900 mb-4">Change User Role</h2>
-            <p className="text-sm text-slate-600 mb-4">
-              User: {selectedUser.name} ({selectedUser.email})
-            </p>
-            <div className="mb-6">
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                New Role
-              </label>
-              <select
-                value={newRole}
-                onChange={(e) => setNewRole(e.target.value)}
-                className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
-              >
-                <option value="user">User</option>
-                <option value="admin">Admin</option>
-              </select>
-            </div>
-            <div className="flex gap-3">
-              <button
-                onClick={() => setShowRoleModal(false)}
-                className="flex-1 px-4 py-2 bg-slate-200 text-slate-900 rounded-lg"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleRoleChange}
-                className="flex-1 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700"
-              >
-                Update
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <UserRoleModal
+        isOpen={showRoleModal}
+        onClose={() => setShowRoleModal(false)}
+        user={selectedUser}
+        newRole={newRole}
+        setNewRole={setNewRole}
+        onUpdate={handleRoleChange}
+      />
 
-      {showBanModal && selectedUser && (
-        <div className="fixed inset-0 bg-transparent flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg p-6 max-w-sm w-full">
-            <h2 className="text-lg font-bold text-slate-900 mb-4 text-red-600">Ban User</h2>
-            <p className="text-sm text-slate-600 mb-4">
-              User: {selectedUser.name} ({selectedUser.email})
-            </p>
-            <div className="mb-6">
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Reason (Optional)
-              </label>
-              <textarea
-                value={banReason}
-                onChange={(e) => setBanReason(e.target.value)}
-                placeholder="Why is this user being banned?"
-                className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 text-sm"
-                rows="3"
-              />
-            </div>
-            <div className="flex gap-3">
-              <button
-                onClick={() => setShowBanModal(false)}
-                className="flex-1 px-4 py-2 bg-slate-200 text-slate-900 rounded-lg"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleBanUser}
-                className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
-              >
-                Ban User
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <UserBanModal
+        isOpen={showBanModal}
+        onClose={() => setShowBanModal(false)}
+        user={selectedUser}
+        banReason={banReason}
+        setBanReason={setBanReason}
+        onBan={handleBanUser}
+      />
 
-      {showSuspendModal && selectedUser && (
-        <div className="fixed inset-0 bg-transparent flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg p-6 max-w-sm w-full">
-            <h2 className="text-lg font-bold text-slate-900 mb-4 text-orange-600">Suspend User</h2>
-            <p className="text-sm text-slate-600 mb-4">
-              User: {selectedUser.name} ({selectedUser.email})
-            </p>
-            <div className="mb-6">
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Suspension Duration (Days)
-              </label>
-              <input
-                type="number"
-                min="1"
-                max="365"
-                value={suspendDays}
-                onChange={(e) => setSuspendDays(Math.max(1, parseInt(e.target.value) || 1))}
-                className="w-full px-4 py-2 bg-white border border-slate-300 rounded-lg text-slate-900"
-              />
-            </div>
-            <div className="flex gap-3">
-              <button
-                onClick={() => setShowSuspendModal(false)}
-                className="flex-1 px-4 py-2 bg-slate-200 text-slate-900 rounded-lg"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleSuspendUser}
-                className="flex-1 px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700"
-              >
-                Suspend
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {showDeleteModal && selectedUser && (
-        <div className="fixed inset-0 bg-transparent flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg p-6 max-w-sm w-full">
-            <h2 className="text-lg font-bold text-slate-900 mb-4 text-red-700">Delete User</h2>
-            <p className="text-sm text-slate-600 mb-4">
-              Are you sure you want to delete {selectedUser.name}? This action can be reversed by restoring the user.
-            </p>
-            <div className="flex gap-3">
-              <button
-                onClick={() => setShowDeleteModal(false)}
-                className="flex-1 px-4 py-2 bg-slate-200 text-slate-900 rounded-lg"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleDeleteUser}
-                className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
-              >
-                Delete
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <UserSuspendModal
+        isOpen={showSuspendModal}
+        onClose={() => setShowSuspendModal(false)}
+        user={selectedUser}
+        suspendDays={suspendDays}
+        setSuspendDays={setSuspendDays}
+        onSuspend={handleSuspendUser}
+      />
 
       <ConfirmDialog
         isOpen={showUnbanConfirm}

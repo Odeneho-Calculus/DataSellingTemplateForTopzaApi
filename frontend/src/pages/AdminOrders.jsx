@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Eye, Edit2, Trash2, X, AlertCircle, Search, RefreshCw, ShoppingCart, CheckCircle, Clock, XCircle, TrendingUp, Database } from 'lucide-react';
 import AdminSidebar from '../components/AdminSidebar';
 import ConfirmDialog from '../components/ConfirmDialog';
+import { OrderDetailsModal, OrderStatusModal } from '../components/AdminOrderModals';
 import { useSidebar } from '../hooks/useSidebar';
 import { admin as adminAPI } from '../services/api';
 
@@ -479,202 +480,29 @@ export default function AdminOrders() {
         </div>
       </div>
 
-      {showDetailsModal && selectedOrder && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-96 overflow-y-auto border-2 border-slate-200">
-            <div className="flex justify-between items-center p-6 border-b border-slate-200">
-              <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <ShoppingCart size={24} className="text-blue-600" />
-                Order Details
-              </h2>
-              <button
-                onClick={() => {
-                  setShowDetailsModal(false);
-                  setSelectedOrder(null);
-                }}
-                className="p-1 hover:bg-slate-100 rounded-lg transition"
-              >
-                <X size={24} />
-              </button>
-            </div>
+      <OrderDetailsModal
+        isOpen={showDetailsModal}
+        onClose={() => {
+          setShowDetailsModal(false);
+          setSelectedOrder(null);
+        }}
+        order={selectedOrder}
+      />
 
-            <div className="p-6 space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-xs text-slate-600 mb-1">Order Number</p>
-                  <p className="font-semibold text-slate-900">{selectedOrder.orderNumber || 'N/A'}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-slate-600 mb-1">Status</p>
-                  <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${
-                    selectedOrder.status === 'completed'
-                      ? 'bg-green-100 text-green-700'
-                      : selectedOrder.status === 'pending'
-                      ? 'bg-yellow-100 text-yellow-700'
-                      : selectedOrder.status === 'processing'
-                      ? 'bg-blue-100 text-blue-700'
-                      : 'bg-red-100 text-red-700'
-                  }`}>
-                    {selectedOrder.status?.charAt(0).toUpperCase() + selectedOrder.status?.slice(1) || 'N/A'}
-                  </span>
-                </div>
-              </div>
-
-              <div className="border-t pt-4">
-                <h3 className="font-semibold text-slate-900 mb-3">Customer Info</h3>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                    <p className="text-xs text-slate-600 mb-1">Name</p>
-                    <p className="font-semibold text-slate-900">{selectedOrder.user?.name || selectedOrder.userId?.name || 'Unknown'}</p>
-                  </div>
-                  <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                    <p className="text-xs text-slate-600 mb-1">Email</p>
-                    <p className="font-semibold text-slate-900 text-sm">{selectedOrder.user?.email || selectedOrder.userId?.email || 'N/A'}</p>
-                  </div>
-                  <div className="col-span-2 p-3 bg-slate-50 rounded-lg border border-slate-200">
-                    <p className="text-xs text-slate-600 mb-1">Phone</p>
-                    <p className="font-semibold text-slate-900">{selectedOrder.phoneNumber || 'N/A'}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="border-t pt-4">
-                <h3 className="font-semibold text-slate-900 mb-3">Order Details</h3>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                    <p className="text-xs text-slate-600 mb-1">Plan</p>
-                    <p className="font-semibold text-slate-900">{selectedOrder.planName || 'N/A'}</p>
-                  </div>
-                  <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                    <p className="text-xs text-slate-600 mb-1">Data</p>
-                    <p className="font-semibold text-slate-900">{selectedOrder.dataAmount || 'N/A'}</p>
-                  </div>
-                  <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-                    <p className="text-xs text-slate-600 mb-1">Network</p>
-                    <p className="font-semibold text-slate-900">{selectedOrder.network || 'N/A'}</p>
-                  </div>
-                  <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
-                    <p className="text-xs text-slate-600 mb-1">Amount</p>
-                    <p className="font-bold text-blue-600">GHS {selectedOrder.amount?.toFixed(2) || '0.00'}</p>
-                  </div>
-                </div>
-              </div>
-
-              {(selectedOrder.providerMessage || selectedOrder.errorMessage || selectedOrder.adminNotes) && (
-                <div className="border-t pt-4">
-                  <h3 className="font-semibold text-slate-900 mb-3">Additional Info</h3>
-                  {selectedOrder.providerMessage && (
-                    <p className="text-sm text-slate-900 bg-blue-50 p-3 rounded mb-2">{selectedOrder.providerMessage}</p>
-                  )}
-                  {selectedOrder.errorMessage && (
-                    <p className="text-sm text-red-700 bg-red-50 p-3 rounded mb-2">{selectedOrder.errorMessage}</p>
-                  )}
-                  {selectedOrder.adminNotes && (
-                    <p className="text-sm text-slate-900 bg-amber-50 p-3 rounded">{selectedOrder.adminNotes}</p>
-                  )}
-                </div>
-              )}
-
-              <div className="border-t pt-4">
-                <p className="text-xs text-slate-600">Created: {new Date(selectedOrder.date || selectedOrder.createdAt).toLocaleString()}</p>
-              </div>
-            </div>
-
-            <div className="p-6 border-t border-slate-200">
-              <button
-                onClick={() => {
-                  setShowDetailsModal(false);
-                  setSelectedOrder(null);
-                }}
-                className="w-full px-4 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-semibold hover:shadow-lg transition"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {showStatusModal && selectedOrder && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-xl max-w-md w-full border-2 border-slate-200 overflow-hidden">
-            <div className="flex justify-between items-center p-6 border-b border-slate-200">
-              <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <Edit2 size={24} className="text-blue-600" />
-                Update Status
-              </h2>
-              <button
-                onClick={() => {
-                  setShowStatusModal(false);
-                  setSelectedOrder(null);
-                }}
-                disabled={updateLoading}
-                className="p-1 hover:bg-slate-100 rounded-lg transition disabled:opacity-50"
-              >
-                <X size={24} />
-              </button>
-            </div>
-
-            <div className="p-6 space-y-5">
-              <div className="bg-gradient-to-br from-blue-50 to-slate-50 p-4 rounded-xl border border-blue-200">
-                <p className="text-sm text-slate-600 mb-1">Order</p>
-                <p className="font-bold text-slate-900">{selectedOrder.orderNumber || 'N/A'}</p>
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold text-slate-900 mb-2">
-                  Status
-                </label>
-                <select
-                  value={newStatus}
-                  onChange={(e) => setNewStatus(e.target.value)}
-                  disabled={updateLoading}
-                  className="w-full px-4 py-3 rounded-xl border-2 border-slate-300 bg-white text-slate-900 font-medium focus:border-blue-400 focus:outline-none disabled:opacity-50"
-                >
-                  <option value="pending">Pending</option>
-                  <option value="processing">Processing</option>
-                  <option value="completed">Completed</option>
-                  <option value="failed">Failed</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold text-slate-900 mb-2">
-                  Admin Notes (Optional)
-                </label>
-                <textarea
-                  value={adminNotes}
-                  onChange={(e) => setAdminNotes(e.target.value)}
-                  placeholder="Add notes about this status update..."
-                  disabled={updateLoading}
-                  rows="3"
-                  className="w-full px-4 py-3 rounded-xl border-2 border-slate-300 bg-white text-slate-900 font-medium focus:border-blue-400 focus:outline-none disabled:opacity-50"
-                />
-              </div>
-            </div>
-
-            <div className="p-6 border-t border-slate-200 flex gap-3 justify-end">
-              <button
-                onClick={() => {
-                  setShowStatusModal(false);
-                  setSelectedOrder(null);
-                }}
-                disabled={updateLoading}
-                className="px-4 py-2 rounded-xl border-2 border-slate-200 text-slate-900 hover:bg-slate-50 hover:border-slate-300 transition font-medium disabled:opacity-50"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleUpdateStatus}
-                disabled={updateLoading}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium hover:shadow-lg transition disabled:opacity-50"
-              >
-                {updateLoading ? 'Updating...' : 'Update'}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <OrderStatusModal
+        isOpen={showStatusModal}
+        onClose={() => {
+          setShowStatusModal(false);
+          setSelectedOrder(null);
+        }}
+        order={selectedOrder}
+        newStatus={newStatus}
+        setNewStatus={setNewStatus}
+        adminNotes={adminNotes}
+        setAdminNotes={setAdminNotes}
+        updateLoading={updateLoading}
+        onUpdate={handleUpdateStatus}
+      />
 
       <ConfirmDialog
         isOpen={showDeleteConfirm}

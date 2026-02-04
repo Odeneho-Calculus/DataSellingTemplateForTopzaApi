@@ -40,6 +40,24 @@ exports.initializePayment = async (req, res) => {
       return res.status(404).json({ success: false, message: 'User not found' });
     }
 
+    // Check for a very recent pending transaction to avoid duplicates (within last 30 seconds)
+    const recentPending = await Transaction.findOne({
+      userId: req.userId,
+      type: 'wallet_topup',
+      amount,
+      status: 'pending',
+      createdAt: { $gt: new Date(Date.now() - 30 * 1000) }
+    });
+
+    if (recentPending) {
+      // If we found a very recent pending one, we could either return it or block
+      // Let's block to prevent multiple windows/popups
+      return res.status(429).json({
+        success: false,
+        message: 'A similar payment initialization is already in progress. Please wait.'
+      });
+    }
+
     const reference = 'TXN' + Date.now() + Math.random().toString(36).substr(2, 9);
 
     const transaction = await Transaction.create({
@@ -243,6 +261,36 @@ exports.verifyTransactionStatus = async (req, res) => {
         status: transaction.status,
         createdAt: transaction.createdAt,
       },
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+exports.deleteTransaction = async (req, res) => {
+  try {
+    const transactionId = req.params.id;
+    const userId = req.userId;
+
+    // Check if it's a Transaction or an Order
+    const Order = require('../models/Order');
+    
+    let deleted = await Transaction.findOneAndDelete({ _id: transactionId, userId });
+    
+    if (!deleted) {
+      deleted = await Order.findOneAndDelete({ _id: transactionId, userId });
+    }
+
+    if (!deleted) {
+      return res.status(404).json({
+        success: false,
+        message: 'Transaction not found or unauthorized',
+      });
+    }
+
+    res.json({
+      success: true,
+      message: 'Transaction deleted successfully',
     });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });

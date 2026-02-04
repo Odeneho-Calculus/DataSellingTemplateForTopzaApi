@@ -7,6 +7,7 @@ const {
   verifyPayment,
   getTransactions,
   verifyTransactionStatus,
+  deleteTransaction,
 } = require('../controllers/walletController');
 
 router.get('/balance', protect, getBalance);
@@ -16,6 +17,8 @@ router.post('/initialize-payment', protect, initializePayment);
 router.post('/verify-payment', protect, verifyPayment);
 
 router.get('/transactions', protect, getTransactions);
+
+router.delete('/transactions/:id', protect, deleteTransaction);
 
 router.post('/verify-transaction-status', protect, verifyTransactionStatus);
 

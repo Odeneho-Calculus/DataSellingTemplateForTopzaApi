@@ -22,9 +22,10 @@ export default function PaymentModal({ isOpen, onClose, accessCode, reference, a
           return;
         }
 
-        paystackRef.current = window.PaystackPop;
+        const paystack = new window.PaystackPop();
+        paystackRef.current = paystack;
         
-        paystackRef.current.resumeTransaction(accessCode, {
+        paystack.resumeTransaction(accessCode, {
           onSuccess: async () => {
             if (!isMounted) return;
             setStatus('verifying');

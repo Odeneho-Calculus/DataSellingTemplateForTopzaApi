@@ -1,6 +1,7 @@
 const cron = require('node-cron');
 const Order = require('../models/Order');
 const { checkOrdersStatus, getOrderByReference } = require('../utils/topzaApi');
+const { processRefund } = require('../utils/refund');
 
 let isSyncing = false;
 
@@ -175,6 +176,14 @@ const syncOrderStatusesFromTopza = async () => {
             
             if (statusChanged) {
               console.log(`[Order Sync] Updated order ${localOrder.orderNumber}: ${localOrder.status} → ${newStatus}`);
+              
+              // Handle auto-refund if status changed to failed
+              if (newStatus === 'failed') {
+                const updatedOrder = await Order.findById(localOrder._id);
+                if (updatedOrder) {
+                  await processRefund(updatedOrder, `Status synced as failed from provider`);
+                }
+              }
             }
             updated++;
           } else {

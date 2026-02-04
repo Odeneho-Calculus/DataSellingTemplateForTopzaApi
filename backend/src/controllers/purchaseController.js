@@ -5,6 +5,7 @@ const DataPlan = require('../models/DataPlan');
 const Transaction = require('../models/Transaction');
 const { purchaseDataBundle, getWalletBalance } = require('../utils/topzaApi');
 const { createNotification } = require('./notificationController');
+const { processRefund } = require('../utils/refund');
 
 const PAYSTACK_SECRET_KEY = process.env.PAYSTACK_SECRET_KEY;
 const PAYSTACK_BASE_URL = process.env.PAYSTACK_BASE_URL || 'https://api.paystack.co';
@@ -474,6 +475,11 @@ exports.verifyDataPurchase = async (req, res) => {
       
       await order.save();
 
+      // Auto refund for Paystack payments since user has already been charged
+      if (order.paymentMethod === 'paystack') {
+        await processRefund(order, `Data purchase failed: ${topzaResponse.error}`);
+      }
+
       console.error('[Verify Data Purchase] Purchase failed:', {
         error: topzaResponse.error,
         dataPlanId: plan.apiPlanId,
@@ -483,6 +489,7 @@ exports.verifyDataPurchase = async (req, res) => {
       return res.status(400).json({
         success: false,
         message: topzaResponse.error || 'Failed to process purchase with provider',
+        isRefunded: order.paymentMethod === 'paystack'
       });
     }
 

@@ -17,6 +17,7 @@ import {
 import AdminSidebar from '../components/AdminSidebar';
 import { useSidebar } from '../hooks/useSidebar';
 import { admin as adminAPI } from '../services/api';
+import { ReferralSettingsModal } from '../components/AdminReferralModals';
 
 export default function AdminReferrals() {
   const { sidebarOpen, closeSidebar } = useSidebar();
@@ -275,67 +276,14 @@ export default function AdminReferrals() {
         </main>
       </div>
 
-      {/* Settings Modal */}
-      {showSettingsModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
-            <div className="p-6 border-b border-slate-200">
-              <h2 className="text-xl font-bold text-slate-900">Referral Settings</h2>
-              <p className="text-sm text-slate-500">Configure your referral program</p>
-            </div>
-            <div className="p-6 space-y-4">
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-1">Amount per Referral (GHS)</label>
-                <input 
-                  type="number"
-                  className="w-full px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  value={isNaN(settingsForm.amountPerReferral) ? '' : settingsForm.amountPerReferral}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    setSettingsForm({
-                      ...settingsForm, 
-                      amountPerReferral: val === '' ? 0 : parseFloat(val)
-                    });
-                  }}
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-1">Description</label>
-                <textarea 
-                  className="w-full px-4 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  rows="3"
-                  value={settingsForm.description}
-                  onChange={(e) => setSettingsForm({...settingsForm, description: e.target.value})}
-                ></textarea>
-              </div>
-              <div className="flex items-center gap-2">
-                <input 
-                  type="checkbox"
-                  id="isEnabled"
-                  checked={settingsForm.isEnabled}
-                  onChange={(e) => setSettingsForm({...settingsForm, isEnabled: e.target.checked})}
-                />
-                <label htmlFor="isEnabled" className="text-sm font-medium text-slate-700">Enable Referral Program</label>
-              </div>
-            </div>
-            <div className="p-6 bg-slate-50 flex justify-end gap-3">
-              <button 
-                onClick={() => setShowSettingsModal(false)}
-                className="px-4 py-2 text-slate-600 font-medium hover:text-slate-800"
-              >
-                Cancel
-              </button>
-              <button 
-                onClick={handleUpdateSettings}
-                disabled={updateLoading}
-                className="px-6 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 disabled:opacity-50"
-              >
-                {updateLoading ? 'Saving...' : 'Save Changes'}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ReferralSettingsModal 
+        isOpen={showSettingsModal}
+        onClose={() => setShowSettingsModal(false)}
+        settingsForm={settingsForm}
+        setSettingsForm={setSettingsForm}
+        onSave={handleUpdateSettings}
+        loading={updateLoading}
+      />
     </div>
   );
 }

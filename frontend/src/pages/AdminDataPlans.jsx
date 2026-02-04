@@ -27,15 +27,6 @@ export default function AdminDataPlans() {
   const [showClearEditsConfirm, setShowClearEditsConfirm] = useState(false);
   const [editPricesSaving, setEditPricesSaving] = useState(false);
 
-  useEffect(() => {
-    setPage(1);
-  }, [selectedNetwork, searchTerm]);
-
-  useEffect(() => {
-    fetchDataPlans();
-    fetchStats();
-  }, [page, selectedNetwork, fetchDataPlans, fetchStats]);
-
   const fetchDataPlans = useCallback(async () => {
     try {
       setLoading(true);
@@ -61,6 +52,15 @@ export default function AdminDataPlans() {
       console.error('Failed to fetch stats:', err);
     }
   }, [selectedNetwork]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [selectedNetwork, searchTerm]);
+
+  useEffect(() => {
+    fetchDataPlans();
+    fetchStats();
+  }, [page, selectedNetwork, fetchDataPlans, fetchStats]);
 
   const showMessage = (msg, isError = false) => {
     if (isError) {

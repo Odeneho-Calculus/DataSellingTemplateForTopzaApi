@@ -1,103 +1,123 @@
 import React from 'react';
-import { X, Info } from 'lucide-react';
+import { Info, Database, TrendingUp, CheckCircle, XCircle } from 'lucide-react';
+import Modal from './Modal';
 
 export default function ViewPlanModal({ plan, isOpen, onClose }) {
-  if (!isOpen || !plan) return null;
-
   const calculateMargin = (costPrice, sellingPrice) => {
     if (costPrice <= 0) return 0;
-    return (((costPrice - sellingPrice) / costPrice) * 100).toFixed(2);
+    return (((sellingPrice - costPrice) / costPrice) * 100).toFixed(2);
   };
 
-  const margin = calculateMargin(plan.costPrice, plan.sellingPrice);
+  const margin = plan ? calculateMargin(plan.costPrice, plan.sellingPrice) : 0;
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl shadow-xl max-w-md w-full border-2 border-slate-200 overflow-hidden">
-        <div className="flex justify-between items-center p-6 border-b border-slate-200">
-          <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-            <Info size={24} className="text-blue-600" />
-            Plan Details
-          </h2>
-          <button
-            onClick={onClose}
-            className="p-1 hover:bg-slate-100 rounded-lg transition"
-          >
-            <X size={24} />
-          </button>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title="Plan Details"
+      icon={<Database className="text-blue-600" size={24} />}
+      description="View full configuration and pricing for this data plan."
+    >
+      <div className="space-y-6">
+        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-3xl border-2 border-blue-100">
+          <p className="text-[10px] font-black text-blue-600 uppercase tracking-[0.2em] mb-2">Plan Name</p>
+          <p className="text-2xl font-black text-slate-900 leading-tight">{plan?.planName}</p>
         </div>
 
-        <div className="p-6 space-y-4">
-          <div className="bg-gradient-to-br from-blue-50 to-slate-50 p-4 rounded-xl border border-blue-200">
-            <p className="text-sm text-slate-600 mb-1">Plan Name</p>
-            <p className="text-xl font-bold text-slate-900">{plan.planName}</p>
-          </div>
+        <div className="grid grid-cols-2 gap-4">
+          <DetailItem 
+            label="Network" 
+            value={plan?.network} 
+            subValue="Provider"
+          />
+          <DetailItem 
+            label="Data Size" 
+            value={plan?.dataSize} 
+            subValue="Capacity"
+          />
+          <DetailItem 
+            label="Validity" 
+            value={plan?.validity} 
+            subValue="Duration"
+          />
+          <DetailItem 
+            label="Stock Status" 
+            value={plan?.inStock ? 'In Stock' : 'Out of Stock'} 
+            subValue="Availability"
+            variant={plan?.inStock ? 'success' : 'danger'}
+          />
+        </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-              <p className="text-xs text-slate-600 mb-1">Network</p>
-              <p className="font-semibold text-slate-900">{plan.network}</p>
+        <div className="p-6 bg-slate-50 rounded-3xl border-2 border-slate-100 space-y-4">
+          <div className="flex justify-between items-end border-b-2 border-slate-100 pb-4">
+            <div>
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Cost Price</p>
+              <p className="text-lg font-extrabold text-slate-600">GHS {plan?.costPrice.toFixed(2)}</p>
             </div>
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-              <p className="text-xs text-slate-600 mb-1">Data Size</p>
-              <p className="font-semibold text-slate-900">{plan.dataSize}</p>
-            </div>
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-              <p className="text-xs text-slate-600 mb-1">Validity</p>
-              <p className="font-semibold text-slate-900">{plan.validity}</p>
-            </div>
-            <div className="p-3 bg-slate-50 rounded-lg border border-slate-200">
-              <p className="text-xs text-slate-600 mb-1">Stock</p>
-              <p className={`font-semibold ${plan.inStock ? 'text-green-600' : 'text-red-600'}`}>
-                {plan.inStock ? 'In Stock' : 'Out of Stock'}
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-3 border-t pt-4">
-            <div className="flex justify-between items-center">
-              <span className="text-sm text-slate-600">Cost Price (Topza)</span>
-              <span className="font-bold text-slate-900">GHS {plan.costPrice.toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-sm text-slate-600">Admin Price (User Price)</span>
-              <span className="font-bold text-blue-600 text-lg">GHS {plan.sellingPrice.toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between items-center p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
-              <span className="text-sm font-medium text-slate-700">Margin</span>
-              <span className="font-bold text-green-600 text-lg">{margin}%</span>
-            </div>
-            <div className="flex justify-between items-center p-3 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
-              <span className="text-sm font-medium text-slate-700">Profit per Sale</span>
-              <span className="font-bold text-purple-600">GHS {(plan.sellingPrice - plan.costPrice).toFixed(2)}</span>
+            <div className="text-right">
+              <p className="text-[10px] font-black text-blue-400 uppercase tracking-widest mb-1">Selling Price</p>
+              <p className="text-3xl font-black text-blue-600">GHS {plan?.sellingPrice.toFixed(2)}</p>
             </div>
           </div>
-
-          <div className="flex gap-2 pt-4">
-            <span className={`flex-1 px-3 py-2 rounded-lg text-sm font-semibold text-center ${
-              plan.status === 'active'
-                ? 'bg-green-100 text-green-700'
-                : 'bg-red-100 text-red-700'
-            }`}>
-              {plan.status === 'active' ? '✓ Active' : '✗ Inactive'}
-            </span>
-            {plan.isEdited && (
-              <span className="flex-1 px-3 py-2 rounded-lg text-sm font-semibold text-center bg-orange-100 text-orange-700">
-                ⚠ Custom Prices
-              </span>
-            )}
+          
+          <div className="grid grid-cols-2 gap-4 pt-2">
+            <div className="p-4 bg-emerald-50 rounded-2xl border-2 border-emerald-100">
+              <div className="flex items-center gap-2 mb-1">
+                <TrendingUp size={14} className="text-emerald-600" />
+                <p className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">Margin</p>
+              </div>
+              <p className="text-2xl font-black text-emerald-700">{margin}%</p>
+            </div>
+            <div className="p-4 bg-indigo-50 rounded-2xl border-2 border-indigo-100">
+              <div className="flex items-center gap-2 mb-1">
+                <Database size={14} className="text-indigo-600" />
+                <p className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">Profit</p>
+              </div>
+              <p className="text-2xl font-black text-indigo-700">GHS {(plan?.sellingPrice - plan?.costPrice).toFixed(2)}</p>
+            </div>
           </div>
         </div>
 
-        <div className="p-6 border-t border-slate-200">
-          <button
-            onClick={onClose}
-            className="w-full px-4 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-semibold hover:shadow-lg transition"
-          >
-            Close
-          </button>
+        <div className="flex gap-3">
+          <div className={`flex-1 px-4 py-3 rounded-2xl text-[10px] font-black text-center uppercase tracking-widest border-2 flex items-center justify-center gap-2 ${
+            plan?.status === 'active'
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-100'
+              : 'bg-rose-50 text-rose-700 border-rose-100'
+          }`}>
+            {plan?.status === 'active' ? <CheckCircle size={14} /> : <XCircle size={14} />}
+            {plan?.status === 'active' ? 'Active' : 'Inactive'}
+          </div>
+          {plan?.isEdited && (
+            <div className="flex-1 px-4 py-3 rounded-2xl text-[10px] font-black text-center uppercase tracking-widest bg-amber-50 text-amber-700 border-2 border-amber-100 flex items-center justify-center gap-2">
+              <Info size={14} />
+              Customized
+            </div>
+          )}
         </div>
+
+        <button 
+          onClick={onClose}
+          className="w-full py-4 bg-slate-900 text-white rounded-2xl font-black uppercase tracking-widest text-sm hover:bg-slate-800 transition-all shadow-lg shadow-slate-200"
+        >
+          Close Details
+        </button>
       </div>
-    </div>
+    </Modal>
   );
 }
+
+const DetailItem = ({ label, value, subValue, variant = 'default' }) => {
+  const colors = {
+    default: 'text-slate-900',
+    success: 'text-emerald-600',
+    danger: 'text-rose-600',
+  };
+
+  return (
+    <div className="p-4 bg-white border-2 border-slate-100 rounded-2xl">
+      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{label}</p>
+      <p className={`text-sm font-black ${colors[variant]}`}>{value}</p>
+      <p className="text-[10px] font-bold text-slate-300 uppercase tracking-tighter mt-0.5">{subValue}</p>
+    </div>
+  );
+};

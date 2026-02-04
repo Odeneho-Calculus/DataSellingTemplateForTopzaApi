@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { Eye, Trash2, X, AlertCircle, Search, ShoppingCart, CheckCircle, Clock, DollarSign, Database } from 'lucide-react';
 import AdminSidebar from '../components/AdminSidebar';
 import ConfirmDialog from '../components/ConfirmDialog';
+import { PurchaseDetailsModal } from '../components/AdminPurchaseModals';
 import { useSidebar } from '../hooks/useSidebar';
 import { admin as adminAPI } from '../services/api';
 
@@ -386,88 +387,14 @@ export default function AdminPurchases() {
         </div>
       </div>
 
-      {showDetailsModal && selectedPurchase && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-xl max-w-2xl w-full p-6 sm:p-8 border-2 border-slate-200">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-slate-900">Purchase Details</h2>
-              <button
-                onClick={() => setShowDetailsModal(false)}
-                className="p-2 hover:bg-slate-100 rounded-lg transition"
-              >
-                <X size={24} className="text-slate-600" />
-              </button>
-            </div>
-
-            <div className="space-y-6">
-              <div className="bg-slate-50 rounded-xl p-4 border border-slate-200">
-                <h3 className="text-xs font-semibold text-slate-600 mb-4 block">Customer Information</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Name</p>
-                    <p className="text-sm font-semibold text-slate-900">{selectedPurchase.user?.name || selectedPurchase.userId?.name || 'N/A'}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Email</p>
-                    <p className="text-sm font-semibold text-slate-900">{selectedPurchase.user?.email || selectedPurchase.userId?.email || 'N/A'}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Phone</p>
-                    <p className="text-sm font-semibold text-slate-900">{selectedPurchase.phoneNumber || selectedPurchase.phone || 'N/A'}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-slate-50 rounded-xl p-4 border border-slate-200">
-                <h3 className="text-xs font-semibold text-slate-600 mb-4 block">Purchase Information</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Plan</p>
-                    <p className="text-sm font-semibold text-slate-900">{selectedPurchase.planName || 'N/A'}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Network</p>
-                    <p className="text-sm font-semibold text-slate-900">{selectedPurchase.network || 'N/A'}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Amount</p>
-                    <p className="text-sm font-bold text-blue-600">GHS {selectedPurchase.amount?.toFixed(2) || '0.00'}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Status</p>
-                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${
-                      selectedPurchase.status === 'completed'
-                        ? 'bg-green-100 text-green-700'
-                        : selectedPurchase.status === 'pending'
-                        ? 'bg-yellow-100 text-yellow-700'
-                        : 'bg-red-100 text-red-700'
-                    }`}>
-                      {selectedPurchase.status?.charAt(0).toUpperCase() + selectedPurchase.status?.slice(1) || 'N/A'}
-                    </span>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Date</p>
-                    <p className="text-sm font-semibold text-slate-900">{new Date(selectedPurchase.date || selectedPurchase.createdAt).toLocaleDateString()}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Purchase ID</p>
-                    <p className="text-sm font-mono text-slate-900">{(selectedPurchase.id || selectedPurchase._id)?.slice(-8) || 'N/A'}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-8 flex justify-end gap-3">
-              <button
-                onClick={() => setShowDetailsModal(false)}
-                className="px-4 py-2 rounded-xl border-2 border-slate-200 text-slate-900 hover:bg-slate-50 hover:border-slate-300 transition font-medium"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <PurchaseDetailsModal
+        isOpen={showDetailsModal}
+        onClose={() => {
+          setShowDetailsModal(false);
+          setSelectedPurchase(null);
+        }}
+        purchase={selectedPurchase}
+      />
 
       <ConfirmDialog
         isOpen={showDeleteConfirm}

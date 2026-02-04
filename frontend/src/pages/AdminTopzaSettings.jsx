@@ -4,6 +4,7 @@ import AdminSidebar from '../components/AdminSidebar';
 import ConfirmDialog from '../components/ConfirmDialog';
 import { useSidebar } from '../hooks/useSidebar';
 import { admin as adminAPI } from '../services/api';
+import { TopzaTransactionDetailsModal } from '../components/AdminTopzaModals';
 
 export default function AdminTopzaSettings() {
   const { sidebarOpen, closeSidebar } = useSidebar();
@@ -330,101 +331,11 @@ export default function AdminTopzaSettings() {
         </div>
       </div>
 
-      {showDetailsModal && selectedTransaction && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-xl max-w-2xl w-full p-6 sm:p-8 border-2 border-slate-200">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-slate-900">Transaction Details</h2>
-              <button
-                onClick={() => setShowDetailsModal(false)}
-                className="p-2 hover:bg-slate-100 rounded-lg transition"
-              >
-                <X size={24} className="text-slate-600" />
-              </button>
-            </div>
-
-            <div className="space-y-6">
-              <div className="bg-slate-50 rounded-xl p-4 border border-slate-200">
-                <h3 className="text-xs font-semibold text-slate-600 mb-4 block">Transaction Information</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">ID</p>
-                    <p className="text-sm font-mono text-slate-900 break-all">{selectedTransaction._id?.slice(-12) || 'N/A'}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Amount</p>
-                    <p className="text-sm font-bold text-blue-600">GHS {typeof selectedTransaction.amount === 'number' ? selectedTransaction.amount.toFixed(2) : '0.00'}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Type</p>
-                    <p className="text-sm font-semibold text-slate-900">{typeLabels[selectedTransaction.transactionType] || selectedTransaction.transactionType}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Status</p>
-                    <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${statusColors[selectedTransaction.status] || statusColors.pending}`}>
-                      {selectedTransaction.status}
-                    </span>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Date</p>
-                    <p className="text-sm font-semibold text-slate-900">{formatDate(selectedTransaction.createdAt)}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Time</p>
-                    <p className="text-sm font-semibold text-slate-900">{formatTime(selectedTransaction.createdAt)}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-slate-50 rounded-xl p-4 border border-slate-200">
-                <h3 className="text-xs font-semibold text-slate-600 mb-4 block">Details</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Currency</p>
-                    <p className="text-sm font-semibold text-slate-900">{selectedTransaction.currency || 'GHS'}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Fee</p>
-                    <p className="text-sm font-semibold text-slate-900">GHS {typeof selectedTransaction.fee === 'number' ? selectedTransaction.fee.toFixed(2) : '0.00'}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Balance Before</p>
-                    <p className="text-sm font-semibold text-slate-900">GHS {typeof selectedTransaction.balanceBefore === 'number' ? selectedTransaction.balanceBefore.toFixed(2) : '0.00'}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Balance After</p>
-                    <p className="text-sm font-semibold text-slate-900">GHS {typeof selectedTransaction.balanceAfter === 'number' ? selectedTransaction.balanceAfter.toFixed(2) : '0.00'}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">Payment Method</p>
-                    <p className="text-sm font-semibold text-slate-900">{selectedTransaction.paymentMethod || 'N/A'}</p>
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-600 font-medium mb-1">User ID</p>
-                    <p className="text-sm font-mono text-slate-900">{selectedTransaction.userId?.slice(-8) || 'N/A'}</p>
-                  </div>
-                </div>
-              </div>
-
-              {selectedTransaction.description && (
-                <div className="bg-slate-50 rounded-xl p-4 border border-slate-200">
-                  <p className="text-xs text-slate-600 font-medium mb-2">Description</p>
-                  <p className="text-sm text-slate-900">{selectedTransaction.description}</p>
-                </div>
-              )}
-            </div>
-
-            <div className="mt-8 flex justify-end gap-3">
-              <button
-                onClick={() => setShowDetailsModal(false)}
-                className="px-4 py-2 rounded-xl border-2 border-slate-200 text-slate-900 hover:bg-slate-50 hover:border-slate-300 transition font-medium"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <TopzaTransactionDetailsModal 
+        isOpen={showDetailsModal}
+        onClose={() => setShowDetailsModal(false)}
+        transaction={selectedTransaction}
+      />
     </div>
   );
 }

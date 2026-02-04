@@ -128,6 +128,10 @@ const orderSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+    isRefunded: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true }
 );

@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { RotateCcw, Trash2, AlertCircle, Eye, Database, TrendingUp, CheckCircle, Search } from 'lucide-react';
 import AdminSidebar from '../components/AdminSidebar';
 import ConfirmDialog from '../components/ConfirmDialog';
+import { TransactionDetailsModal } from '../components/AdminTransactionModals';
 import { useSidebar } from '../hooks/useSidebar';
 import { admin as adminAPI } from '../services/api';
 
@@ -422,49 +423,16 @@ export default function AdminTransactions() {
         </div>
       </div>
 
-      {/* View Details Modal */}
-      {showViewModal && selectedTransaction && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-xl max-w-md w-full max-h-96 overflow-y-auto border-2 border-slate-200">
-            <div className="flex justify-between items-center p-6 border-b border-slate-200">
-              <h2 className="text-lg font-bold text-slate-900">Transaction Details</h2>
-              <button
-                onClick={() => {
-                  setShowViewModal(false);
-                  setSelectedTransaction(null);
-                }}
-                className="p-1 hover:bg-slate-100 rounded-lg transition"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="p-6 space-y-3">
-              <div><span className="font-medium text-slate-900">ID:</span> <span className="text-xs font-mono text-slate-600">{selectedTransaction._id?.slice(-8)}</span></div>
-              <div><span className="font-medium text-slate-900">User:</span> {selectedTransaction.userId?.name || 'Unknown'}</div>
-              <div><span className="font-medium text-slate-900">Email:</span> {selectedTransaction.userId?.email || 'N/A'}</div>
-              <div><span className="font-medium text-slate-900">Type:</span> {typeLabels[selectedTransaction.type] || selectedTransaction.type}</div>
-              <div><span className="font-medium text-slate-900">Amount:</span> {selectedTransaction.currency || 'GHS'} {selectedTransaction.amount?.toFixed(2)}</div>
-              <div><span className="font-medium text-slate-900">Status:</span> <span className={`px-2 py-1 rounded text-xs font-medium ${statusColors[selectedTransaction.status]}`}>{selectedTransaction.status?.toUpperCase()}</span></div>
-              {selectedTransaction.reference && <div><span className="font-medium text-slate-900">Reference:</span> {selectedTransaction.reference}</div>}
-              {selectedTransaction.description && <div><span className="font-medium text-slate-900">Description:</span> {selectedTransaction.description}</div>}
-              <div><span className="font-medium text-slate-900">Date:</span> {new Date(selectedTransaction.createdAt).toLocaleString()}</div>
-            </div>
-
-            <div className="p-6 border-t border-slate-200">
-              <button
-                onClick={() => {
-                  setShowViewModal(false);
-                  setSelectedTransaction(null);
-                }}
-                className="w-full px-4 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-semibold hover:shadow-lg transition"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <TransactionDetailsModal
+        isOpen={showViewModal}
+        onClose={() => {
+          setShowViewModal(false);
+          setSelectedTransaction(null);
+        }}
+        transaction={selectedTransaction}
+        typeLabels={typeLabels}
+        statusColors={statusColors}
+      />
 
       <ConfirmDialog
         isOpen={showDeleteConfirm}

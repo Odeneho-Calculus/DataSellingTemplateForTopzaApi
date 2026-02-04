@@ -3,6 +3,7 @@ const Transaction = require('../models/Transaction');
 const Purchase = require('../models/Purchase');
 const Order = require('../models/Order');
 const ReferralSettings = require('../models/ReferralSettings');
+const { processRefund } = require('../utils/refund');
 
 exports.getDashboardStats = async (req, res) => {
   try {
@@ -243,6 +244,12 @@ exports.getTransactions = async (req, res) => {
     }
 
     if (!type || type !== 'data_purchase') {
+      // Exclude data_purchase types from Transaction model as they are already 
+      // included from the Order model to avoid duplicates
+      if (!type) {
+        txFilter.type = { $ne: 'data_purchase' };
+      }
+      
       const transactions = await Transaction.find(txFilter)
         .populate('userId', 'name email')
         .sort({ createdAt: -1 });
@@ -277,21 +284,29 @@ exports.deleteTransaction = async (req, res) => {
   try {
     const transactionId = req.params.id;
 
-    const transaction = await Transaction.findByIdAndDelete(transactionId);
+    // Try deleting from Transaction model first
+    let transaction = await Transaction.findByIdAndDelete(transactionId);
+    let type = 'transaction';
+
+    // If not found in Transaction, try Order model
+    if (!transaction) {
+      transaction = await Order.findByIdAndDelete(transactionId);
+      type = 'order';
+    }
 
     if (!transaction) {
       return res.status(404).json({
         success: false,
-        message: 'Transaction not found',
+        message: 'Record not found in transactions or orders',
       });
     }
 
     res.status(200).json({
       success: true,
-      message: 'Transaction deleted successfully',
+      message: `${type.charAt(0).toUpperCase() + type.slice(1)} deleted successfully`,
       transaction: {
         id: transaction._id,
-        reference: transaction.reference,
+        reference: transaction.reference || transaction.orderNumber,
       },
     });
   } catch (error) {
@@ -955,6 +970,11 @@ exports.updateOrderStatus = async (req, res) => {
     });
 
     await order.save();
+
+    // Auto refund if status changed to failed
+    if (status === 'failed') {
+      await processRefund(order, adminNotes || 'Status updated to failed by admin');
+    }
 
     res.status(200).json({
       success: true,
