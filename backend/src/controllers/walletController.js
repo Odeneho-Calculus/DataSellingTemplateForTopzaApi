@@ -270,27 +270,26 @@ exports.verifyTransactionStatus = async (req, res) => {
 exports.deleteTransaction = async (req, res) => {
   try {
     const transactionId = req.params.id;
-    const userId = req.userId;
 
-    // Check if it's a Transaction or an Order
+    // The adminOnly middleware ensures only admins get here
     const Order = require('../models/Order');
     
-    let deleted = await Transaction.findOneAndDelete({ _id: transactionId, userId });
+    let deleted = await Transaction.findByIdAndDelete(transactionId);
     
     if (!deleted) {
-      deleted = await Order.findOneAndDelete({ _id: transactionId, userId });
+      deleted = await Order.findByIdAndDelete(transactionId);
     }
 
     if (!deleted) {
       return res.status(404).json({
         success: false,
-        message: 'Transaction not found or unauthorized',
+        message: 'Transaction not found',
       });
     }
 
     res.json({
       success: true,
-      message: 'Transaction deleted successfully',
+      message: 'Transaction deleted successfully by admin',
     });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });

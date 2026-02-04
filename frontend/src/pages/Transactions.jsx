@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Eye, Download, Trash2, Lock, RotateCcw, X } from 'lucide-react';
+import { Eye, Download, Lock, RotateCcw, X } from 'lucide-react';
 import { wallet, purchases } from '../services/api';
 import UserLayout from '../components/UserLayout';
 
@@ -122,19 +122,6 @@ export default function Transactions() {
       );
     } finally {
       setRetryingId(null);
-    }
-  };
-
-  const handleDeleteTransaction = async (tx) => {
-    if (!window.confirm('Are you sure you want to delete this transaction record?')) return;
-    
-    try {
-      const response = await wallet.deleteTransaction(tx.id);
-      if (response.success) {
-        setTransactions(prev => prev.filter(t => t.id !== tx.id));
-      }
-    } catch (error) {
-      alert(error.message || 'Failed to delete transaction');
     }
   };
 
@@ -364,13 +351,6 @@ export default function Transactions() {
                         title="Download receipt"
                       >
                         <Download size={16} className="sm:w-[18px] sm:h-[18px]" />
-                      </button>
-                      <button
-                        onClick={() => handleDeleteTransaction(tx)}
-                        className="p-1.5 sm:p-2 hover:bg-red-100 rounded-lg transition"
-                        title="Delete transaction"
-                      >
-                        <Trash2 size={16} className="sm:w-[18px] sm:h-[18px] text-red-500" />
                       </button>
                       {tx.status === 'Pending' && tx.txType === 'wallet_topup' && (
                         <button

@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { protect } = require('../middleware/auth');
+const { protect, adminOnly } = require('../middleware/auth');
 const {
   getBalance,
   initializePayment,
@@ -18,7 +18,7 @@ router.post('/verify-payment', protect, verifyPayment);
 
 router.get('/transactions', protect, getTransactions);
 
-router.delete('/transactions/:id', protect, deleteTransaction);
+router.delete('/transactions/:id', protect, adminOnly, deleteTransaction);
 
 router.post('/verify-transaction-status', protect, verifyTransactionStatus);
 
